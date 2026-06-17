@@ -1,0 +1,2513 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دورة الإنتاج الموسيقي الاحترافي — Dance Pop & Anthem House</title>
+<style>
+  :root {
+    --bg: #0f0f13;
+    --bg2: #16161d;
+    --bg3: #1e1e28;
+    --border: rgba(255,255,255,0.08);
+    --text: #e8e6f0;
+    --muted: #8b89a0;
+    --accent: #7c6ff7;
+    --accent2: #a78bfa;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --coral: #f87171;
+    --teal: #22d3ee;
+    --pink: #f472b6;
+    --sidebar-w: 280px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', Tahoma, Arial, sans-serif; font-size: 15px; line-height: 1.8; direction: rtl; }
+
+  /* Sidebar */
+  #sidebar {
+    position: fixed; top: 0; right: 0; width: var(--sidebar-w);
+    height: 100vh; background: var(--bg2); border-left: 1px solid var(--border);
+    overflow-y: auto; z-index: 100; padding: 0;
+  }
+  #sidebar-header {
+    padding: 20px 18px 14px; border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; background: var(--bg2); z-index: 1;
+  }
+  #sidebar-header h1 { font-size: 13px; font-weight: 700; color: var(--accent2); letter-spacing: 0.5px; }
+  #sidebar-header p { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .mod-section { border-bottom: 1px solid var(--border); }
+  .mod-toggle {
+    width: 100%; text-align: right; padding: 11px 18px; background: none; border: none;
+    color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; direction: rtl;
+    font-family: inherit;
+  }
+  .mod-toggle:hover { background: var(--bg3); }
+  .mod-toggle .arrow { font-size: 10px; color: var(--muted); transition: transform 0.2s; }
+  .mod-toggle.open .arrow { transform: rotate(180deg); }
+  .mod-lessons { display: none; padding: 4px 0 8px; }
+  .mod-lessons.open { display: block; }
+  .lesson-link {
+    display: block; padding: 6px 18px 6px 12px; font-size: 11px; color: var(--muted);
+    text-decoration: none; cursor: pointer; border-right: 2px solid transparent;
+    transition: all 0.15s;
+  }
+  .lesson-link:hover { color: var(--text); background: var(--bg3); }
+  .lesson-link.active { color: var(--accent2); border-right-color: var(--accent); }
+
+  /* Main content */
+  #main { margin-right: var(--sidebar-w); padding: 40px 48px 100px; max-width: 860px; }
+
+  /* Hero */
+  .hero { padding: 40px 0 48px; border-bottom: 1px solid var(--border); margin-bottom: 48px; }
+  .hero .genre-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .badge { font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 20px; }
+  .badge-purple { background: rgba(124,111,247,0.15); color: var(--accent2); border: 1px solid rgba(124,111,247,0.3); }
+  .badge-green { background: rgba(52,211,153,0.1); color: var(--green); border: 1px solid rgba(52,211,153,0.25); }
+  .badge-amber { background: rgba(251,191,36,0.1); color: var(--amber); border: 1px solid rgba(251,191,36,0.25); }
+  .hero h1 { font-size: 32px; font-weight: 800; line-height: 1.2; margin-bottom: 12px; }
+  .hero h1 span { color: var(--accent2); }
+  .hero p { font-size: 15px; color: var(--muted); max-width: 600px; }
+  .refs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 28px; }
+  .ref-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+  .ref-card .name { font-size: 13px; font-weight: 700; color: var(--text); }
+  .ref-card .tracks { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .dna-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 20px; }
+  .dna-card { background: var(--bg3); border-radius: 8px; padding: 12px; text-align: center; }
+  .dna-val { font-size: 18px; font-weight: 800; color: var(--accent2); }
+  .dna-lbl { font-size: 10px; color: var(--muted); margin-top: 3px; }
+
+  /* Modules & Lessons */
+  .module-block { margin-bottom: 72px; }
+  .module-header {
+    background: linear-gradient(135deg, rgba(124,111,247,0.08), rgba(167,139,250,0.04));
+    border: 1px solid rgba(124,111,247,0.2); border-radius: 14px;
+    padding: 24px 28px; margin-bottom: 36px;
+  }
+  .module-num { font-size: 11px; font-weight: 700; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+  .module-title { font-size: 24px; font-weight: 800; color: var(--text); margin-bottom: 8px; }
+  .module-desc { font-size: 13px; color: var(--muted); }
+
+  .lesson-block { margin-bottom: 52px; padding-bottom: 52px; border-bottom: 1px solid var(--border); }
+  .lesson-block:last-child { border-bottom: none; }
+  .lesson-num { font-size: 11px; font-weight: 700; color: var(--teal); letter-spacing: 0.5px; margin-bottom: 6px; }
+  .lesson-title { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 20px; }
+
+  /* Section cards */
+  .section-card { border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
+  .card-why { background: rgba(52,211,153,0.05); border: 1px solid rgba(52,211,153,0.15); }
+  .card-theory { background: rgba(124,111,247,0.05); border: 1px solid rgba(124,111,247,0.15); }
+  .card-steps { background: rgba(34,211,238,0.05); border: 1px solid rgba(34,211,238,0.15); }
+  .card-shortcuts { background: rgba(251,191,36,0.05); border: 1px solid rgba(251,191,36,0.15); }
+  .card-mistakes { background: rgba(248,113,113,0.05); border: 1px solid rgba(248,113,113,0.15); }
+  .card-tips { background: rgba(167,139,250,0.05); border: 1px solid rgba(167,139,250,0.2); }
+  .card-homework { background: rgba(244,114,182,0.05); border: 1px solid rgba(244,114,182,0.15); }
+
+  .card-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+  }
+  .card-why .card-label { color: var(--green); }
+  .card-theory .card-label { color: var(--accent2); }
+  .card-steps .card-label { color: var(--teal); }
+  .card-shortcuts .card-label { color: var(--amber); }
+  .card-mistakes .card-label { color: var(--coral); }
+  .card-tips .card-label { color: var(--accent2); }
+  .card-homework .card-label { color: var(--pink); }
+
+  .card-content { font-size: 14px; color: var(--text); line-height: 1.9; }
+  .card-content p { margin-bottom: 8px; }
+  .card-content ul, .card-content ol { padding-right: 20px; margin-bottom: 8px; }
+  .card-content li { margin-bottom: 5px; }
+
+  /* Code / step blocks */
+  .step-block { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 10px 0; font-family: 'Courier New', monospace; font-size: 13px; color: var(--teal); direction: ltr; text-align: left; }
+  .step-num { display: inline-block; background: rgba(124,111,247,0.2); color: var(--accent2); font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; margin-left: 8px; font-family: inherit; }
+
+  /* Shortcut table */
+  .shortcut-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
+  .shortcut-table th { text-align: right; padding: 8px 10px; color: var(--muted); font-weight: 600; font-size: 11px; border-bottom: 1px solid var(--border); }
+  .shortcut-table td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .shortcut-table tr:last-child td { border-bottom: none; }
+  .shortcut-table .key { font-family: monospace; background: var(--bg3); color: var(--amber); padding: 2px 8px; border-radius: 4px; font-size: 12px; direction: ltr; display: inline-block; }
+  .note-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; margin: 10px 0; direction: ltr; }
+  .note { text-align: center; padding: 6px 2px; border-radius: 4px; font-size: 10px; font-weight: 600; }
+  .note-white { background: #e8e6f0; color: #0f0f13; }
+  .note-black { background: #2a2a3a; color: var(--accent2); }
+
+  /* Scale visual */
+  .scale-row { display: flex; gap: 6px; margin: 10px 0; flex-wrap: wrap; direction: ltr; }
+  .scale-note { padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+  .scale-note.root { background: rgba(124,111,247,0.3); color: var(--accent2); border: 1px solid var(--accent); }
+  .scale-note.normal { background: var(--bg3); color: var(--text); border: 1px solid var(--border); }
+  .scale-note.highlight { background: rgba(52,211,153,0.2); color: var(--green); border: 1px solid rgba(52,211,153,0.3); }
+
+  /* Chord diagrams */
+  .chord-grid { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; direction: ltr; }
+  .chord-card { background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; min-width: 110px; text-align: center; }
+  .chord-name { font-size: 16px; font-weight: 800; color: var(--accent2); margin-bottom: 4px; }
+  .chord-notes { font-size: 11px; color: var(--muted); }
+  .chord-feeling { font-size: 10px; color: var(--green); margin-top: 3px; }
+
+  /* Inline highlight */
+  .hl { background: rgba(124,111,247,0.15); color: var(--accent2); padding: 1px 6px; border-radius: 4px; font-size: 13px; }
+  .hl-green { background: rgba(52,211,153,0.1); color: var(--green); padding: 1px 6px; border-radius: 4px; font-size: 13px; }
+  .hl-amber { background: rgba(251,191,36,0.1); color: var(--amber); padding: 1px 6px; border-radius: 4px; font-size: 13px; }
+  .hl-coral { background: rgba(248,113,113,0.1); color: var(--coral); padding: 1px 6px; border-radius: 4px; font-size: 13px; }
+
+  /* Progress tracker */
+  .progress-bar-outer { background: var(--bg3); border-radius: 4px; height: 4px; margin: 10px 0; }
+  .progress-bar-inner { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+
+  h3 { font-size: 15px; font-weight: 700; color: var(--text); margin: 16px 0 8px; }
+  h4 { font-size: 14px; font-weight: 600; color: var(--accent2); margin: 12px 0 6px; }
+  p { margin-bottom: 10px; color: var(--text); }
+  strong { color: var(--accent2); }
+  em { color: var(--amber); font-style: normal; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg2); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    #sidebar { display: none; }
+    #main { margin-right: 0; padding: 20px 16px 80px; }
+  }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+
+  /* Top bar */
+  #topbar {
+    position: fixed; top: 0; right: var(--sidebar-w); left: 0;
+    height: 44px; background: rgba(15,15,19,0.9); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border); display: flex; align-items: center;
+    padding: 0 48px; z-index: 50; gap: 12px;
+  }
+  #topbar .current-loc { font-size: 12px; color: var(--muted); }
+  #topbar .current-loc span { color: var(--accent2); }
+  #main { padding-top: 72px; }
+
+  @media (max-width: 768px) {
+    #topbar { right: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div id="sidebar-header">
+    <h1>🎛 دورة الإنتاج الموسيقي</h1>
+    <p>Dance Pop · Anthem House · Electropop</p>
+  </div>
+
+  <div class="mod-section">
+    <button class="mod-toggle open" onclick="toggleMod(this)">
+      <span>الوحدة 1 — FL Studio</span><span class="arrow">▼</span>
+    </button>
+    <div class="mod-lessons open">
+      <a class="lesson-link" onclick="scrollTo('m1l1')">الدرس 1: الواجهة الكاملة</a>
+      <a class="lesson-link" onclick="scrollTo('m1l2')">الدرس 2: Channel Rack</a>
+      <a class="lesson-link" onclick="scrollTo('m1l3')">الدرس 3: Playlist</a>
+      <a class="lesson-link" onclick="scrollTo('m1l4')">الدرس 4: Piano Roll</a>
+      <a class="lesson-link" onclick="scrollTo('m1l5')">الدرس 5: Mixer</a>
+      <a class="lesson-link" onclick="scrollTo('m1l6')">الدرس 6: Browser</a>
+      <a class="lesson-link" onclick="scrollTo('m1l7')">الدرس 7: Automation</a>
+      <a class="lesson-link" onclick="scrollTo('m1l8')">الدرس 8: تنظيم المشاريع</a>
+    </div>
+  </div>
+
+  <div class="mod-section">
+    <button class="mod-toggle" onclick="toggleMod(this)">
+      <span>الوحدة 2 — نظرية الموسيقى</span><span class="arrow">▼</span>
+    </button>
+    <div class="mod-lessons">
+      <a class="lesson-link" onclick="scrollTo('m2l1')">الدرس 1: السلالم الصغيرة</a>
+      <a class="lesson-link" onclick="scrollTo('m2l2')">الدرس 2: الأبعاد</a>
+      <a class="lesson-link" onclick="scrollTo('m2l3')">الدرس 3: تراكيب الكوردات</a>
+      <a class="lesson-link" onclick="scrollTo('m2l4')">الدرس 4: Voice Leading</a>
+      <a class="lesson-link" onclick="scrollTo('m2l5')">الدرس 5: حركة الباس</a>
+      <a class="lesson-link" onclick="scrollTo('m2l6')">الدرس 6: الإيقاع</a>
+      <a class="lesson-link" onclick="scrollTo('m2l7')">الدرس 7: الهارموني العاطفي</a>
+    </div>
+  </div>
+
+  <div class="mod-section">
+    <button class="mod-toggle" onclick="toggleMod(this)">
+      <span>الوحدة 3 — كتابة الألحان</span><span class="arrow">▼</span>
+    </button>
+    <div class="mod-lessons">
+      <a class="lesson-link" onclick="scrollTo('m3l1')">الدرس 1: الألحان العاطفية</a>
+      <a class="lesson-link" onclick="scrollTo('m3l2')">الدرس 2: Pads والأجواء</a>
+      <a class="lesson-link" onclick="scrollTo('m3l3')">الدرس 3: Bell Sounds</a>
+      <a class="lesson-link" onclick="scrollTo('m3l4')">الدرس 4: Counter Melodies</a>
+      <a class="lesson-link" onclick="scrollTo('m3l5')">الدرس 5: Call & Response</a>
+    </div>
+  </div>
+
+  <div class="mod-section">
+    <button class="mod-toggle" onclick="toggleMod(this)">
+      <span>الوحدة 4 — تصميم الصوت (Vital)</span><span class="arrow">▼</span>
+    </button>
+    <div class="mod-lessons">
+      <a class="lesson-link" onclick="scrollTo('m4l1')">الدرس 1: واجهة Vital</a>
+      <a class="lesson-link" onclick="scrollTo('m4l2')">الدرس 2: صنع Pads</a>
+      <a class="lesson-link" onclick="scrollTo('m4l3')">الدرس 3: صنع Plucks</a>
+      <a class="lesson-link" onclick="scrollTo('m4l4')">الدرس 4: صنع Leads</a>
+      <a class="lesson-link" onclick="scrollTo('m4l5')">الدرس 5: صنع Bass</a>
+      <a class="lesson-link" onclick="scrollTo('m4l6')">الدرس 6: الأجواء والـ Atmospheres</a>
+    </div>
+  </div>
+
+  <div class="mod-section">
+    <button class="mod-toggle" onclick="toggleMod(this)">
+      <span>الوحدة 5 — الطبول</span><span class="arrow">▼</span>
+    </button>
+    <div class="mod-lessons">
+      <a class="lesson-link" onclick="scrollTo('m5l1')">الدرس 1: اختيار الكيك</a>
+      <a class="lesson-link" onclick="scrollTo('m5l2')">الدرس 2: السنير</a>
+      <a class="lesson-link" onclick="scrollTo('m5l3')">الدرس 3: الهايهات</a>
+      <a class="lesson-link" onclick="scrollTo('m5l4')">الدرس 4: الجروف والسوينج</a>
+      <a class="lesson-link" onclick="scrollTo('m5l5')">الدرس 5: الفيلوسيتي والإنسانية</a>
+    </div>
+  </div>
+
+  <div class="mod-section">
+    <button class="mod-toggle" onclick="toggleMod(this)">
+      <span>الوحدة 6 — الباس والـ 808</span><span class="arrow">▼</span>
+    </button>
+    <div class="mod-lessons">
+      <a class="lesson-link" onclick="scrollTo('m6l1')">الدرس 1: إعداد الـ 808</a>
+      <a class="lesson-link" onclick="scrollTo('m6l2')">الدرس 2: Glides والانزلاق</a>
+      <a class="lesson-link" onclick="scrollTo('m6l3')">الدرس 3: التشبع والتشويه</a>
+      <a class="lesson-link" onclick="scrollTo('m6l4')">الدرس 4: EQ والـ Sidechain</a>
+    </div>
+  </div>
+
+  <div class="mod-section">
+    <button class="mod-toggle" onclick="toggleMod(this)">
+      <span>الوحدة 7 — الأجواء</span><span class="arrow">▼</span>
+    </button>
+    <div class="mod-lessons">
+      <a class="lesson-link" onclick="scrollTo('m7l1')">الدرس 1: التكسترز والضجيج</a>
+      <a class="lesson-link" onclick="scrollTo('m7l2')">الدرس 2: التأثيرات المعكوسة</a>
+      <a class="lesson-link" onclick="scrollTo('m7l3')">الدرس 3: Risers والانتقالات</a>
+    </div>
+  </div>
+
+  <div class="mod-section">
+    <button class="mod-toggle" onclick="toggleMod(this)">
+      <span>الوحدة 8 — الترتيب الاحترافي</span><span class="arrow">▼</span>
+    </button>
+    <div class="mod-lessons">
+      <a class="lesson-link" onclick="scrollTo('m8l1')">الدرس 1: هيكل الأغنية</a>
+      <a class="lesson-link" onclick="scrollTo('m8l2')">الدرس 2: Intro والـ Build</a>
+      <a class="lesson-link" onclick="scrollTo('m8l3')">الدرس 3: Drop والـ Breakdown</a>
+      <a class="lesson-link" onclick="scrollTo('m8l4')">الدرس 4: تدفق الطاقة</a>
+    </div>
+  </div>
+
+  <div class="mod-section">
+    <button class="mod-toggle" onclick="toggleMod(this)">
+      <span>الوحدة 9 — الميكسينج</span><span class="arrow">▼</span>
+    </button>
+    <div class="mod-lessons">
+      <a class="lesson-link" onclick="scrollTo('m9l1')">الدرس 1: Gain Staging</a>
+      <a class="lesson-link" onclick="scrollTo('m9l2')">الدرس 2: EQ</a>
+      <a class="lesson-link" onclick="scrollTo('m9l3')">الدرس 3: Compression</a>
+      <a class="lesson-link" onclick="scrollTo('m9l4')">الدرس 4: Stereo Imaging</a>
+      <a class="lesson-link" onclick="scrollTo('m9l5')">الدرس 5: Reverb والـ Delay</a>
+      <a class="lesson-link" onclick="scrollTo('m9l6')">الدرس 6: Saturation</a>
+      <a class="lesson-link" onclick="scrollTo('m9l7')">الدرس 7: Parallel Processing</a>
+    </div>
+  </div>
+
+  <div class="mod-section">
+    <button class="mod-toggle" onclick="toggleMod(this)">
+      <span>الوحدة 10 — الماسترينج</span><span class="arrow">▼</span>
+    </button>
+    <div class="mod-lessons">
+      <a class="lesson-link" onclick="scrollTo('m10l1')">الدرس 1: Limiter والـ Clipping</a>
+      <a class="lesson-link" onclick="scrollTo('m10l2')">الدرس 2: LUFS والبث</a>
+      <a class="lesson-link" onclick="scrollTo('m10l3')">الدرس 3: إعدادات التصدير</a>
+    </div>
+  </div>
+
+  <div class="mod-section">
+    <button class="mod-toggle" onclick="toggleMod(this)">
+      <span>الوحدة 11 — تحليل الأغاني</span><span class="arrow">▼</span>
+    </button>
+    <div class="mod-lessons">
+      <a class="lesson-link" onclick="scrollTo('m11l1')">الدرس 1: الهندسة العكسية</a>
+      <a class="lesson-link" onclick="scrollTo('m11l2')">الدرس 2: تطبيق على Desire</a>
+    </div>
+  </div>
+
+  <div class="mod-section">
+    <button class="mod-toggle" onclick="toggleMod(this)">
+      <span>الوحدة 12 — سير العمل الاحترافي</span><span class="arrow">▼</span>
+    </button>
+    <div class="mod-lessons">
+      <a class="lesson-link" onclick="scrollTo('m12l1')">الدرس 1: القوالب</a>
+      <a class="lesson-link" onclick="scrollTo('m12l2')">الدرس 2: إدارة الملفات</a>
+      <a class="lesson-link" onclick="scrollTo('m12l3')">الدرس 3: السرعة والتنظيم</a>
+    </div>
+  </div>
+
+  <div class="mod-section">
+    <button class="mod-toggle" onclick="toggleMod(this)">
+      <span>الوحدة 13 — التسويق والنشر</span><span class="arrow">▼</span>
+    </button>
+    <div class="mod-lessons">
+      <a class="lesson-link" onclick="scrollTo('m13l1')">الدرس 1: Spotify وYouTube</a>
+      <a class="lesson-link" onclick="scrollTo('m13l2')">الدرس 2: TikTok والبراندينج</a>
+      <a class="lesson-link" onclick="scrollTo('m13l3')">الدرس 3: التوزيع والحقوق</a>
+    </div>
+  </div>
+</nav>
+
+<!-- TOP BAR -->
+<div id="topbar">
+  <span class="current-loc">الوحدة الحالية: <span id="current-section">البداية</span></span>
+</div>
+
+<!-- MAIN CONTENT -->
+<main id="main">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="genre-badges">
+    <span class="badge badge-purple">Dance Pop</span>
+    <span class="badge badge-green">Anthem House</span>
+    <span class="badge badge-amber">Electropop · Stutter House</span>
+  </div>
+  <h1>دورة الإنتاج الموسيقي <span>الاحترافي</span></h1>
+  <p>من الصفر المطلق إلى مستوى إنتاج أغاني مثل Desire وBlack Out Days. بأدوات مجانية بالكامل.</p>
+
+  <div class="refs-grid">
+    <div class="ref-card"><div class="name">Ian Asher</div><div class="tracks">Desire · Black Out Days</div></div>
+    <div class="ref-card"><div class="name">James Hype</div><div class="tracks">More Than Friends</div></div>
+    <div class="ref-card"><div class="name">Galantis</div><div class="tracks">Runaway (U & I)</div></div>
+    <div class="ref-card"><div class="name">The Midnight</div><div class="tracks">Synthwave Emotion</div></div>
+    <div class="ref-card"><div class="name">Disco Lines</div><div class="tracks">No Broke Boys</div></div>
+  </div>
+
+  <div class="dna-grid">
+    <div class="dna-card"><div class="dna-val">128–140</div><div class="dna-lbl">BPM</div></div>
+    <div class="dna-card"><div class="dna-val">Minor</div><div class="dna-lbl">السلم</div></div>
+    <div class="dna-card"><div class="dna-val">D min</div><div class="dna-lbl">المفتاح الرئيسي</div></div>
+    <div class="dna-card"><div class="dna-val">4/4</div><div class="dna-lbl">الإيقاع</div></div>
+    <div class="dna-card"><div class="dna-val">13</div><div class="dna-lbl">وحدة</div></div>
+    <div class="dna-card"><div class="dna-val">0€</div><div class="dna-lbl">تكلفة البرامج</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════ MODULE 1 ═══════════════════ -->
+<div class="module-block" id="module1">
+  <div class="module-header">
+    <div class="module-num">الوحدة الأولى</div>
+    <div class="module-title">واجهة FL Studio وسير العمل</div>
+    <div class="module-desc">قبل أن تصنع أي صوت، تحتاج أن تعرف مكانك. هذه الوحدة تحول البرنامج من شيء مجهول إلى أداة تتحكم فيها بثقة.</div>
+  </div>
+
+  <!-- LESSON 1 -->
+  <div class="lesson-block" id="m1l1">
+    <div class="lesson-num">الدرس الأول</div>
+    <div class="lesson-title">الواجهة الكاملة — تعرف على كوكبيتك</div>
+
+    <div class="section-card card-why">
+      <div class="card-label">⚡ لماذا يهم؟</div>
+      <div class="card-content">
+        <p>كل أغنية سمعتها من Ian Asher أو James Hype صُنعت داخل برنامج مثل FL Studio. المنتجون يقضون 80% من وقتهم في التنقل بين النوافذ. من يعرف الشورت كتات يعمل ثلاث مرات أسرع من غيره. عشر دقائق هنا توفر عليك مئات الساعات.</p>
+      </div>
+    </div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p><strong>ما هو DAW؟</strong> اختصار Digital Audio Workstation — استوديو موسيقي كامل داخل الكمبيوتر. فيه كل ما تحتاجه: آلات، مسجل، مكساج، تأثيرات.</p>
+        <p>FL Studio مقسم لستة أجزاء رئيسية:</p>
+        <ul>
+          <li><strong>Playlist (F5)</strong> — خريطة الأغنية كاملة. هنا تشوف كل شيء من البداية للنهاية.</li>
+          <li><strong>Channel Rack (F6)</strong> — قائمة آلاتك. كل صوت له خانة: كيك، سنير، سينث.</li>
+          <li><strong>Piano Roll (F7)</strong> — هنا تكتب الألحان نوتة نوتة. أهم أداة في حياتك.</li>
+          <li><strong>Mixer (F9)</strong> — المكساج. تتحكم في الصوت وتضيف التأثيرات.</li>
+          <li><strong>Browser (Ctrl+Alt+B)</strong> — مكتبة الأصوات والملفات.</li>
+          <li><strong>Automation Clips</strong> — تخلي أي معلمة تتحرك وحدها تلقائياً.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-card card-steps">
+      <div class="card-label">🎛 الخطوات في FL Studio</div>
+      <div class="card-content">
+        <div class="step-block"><span class="step-num">1</span> File → New → Empty Project</div>
+        <div class="step-block"><span class="step-num">2</span> اضغط F5 — شاهد الـ Playlist</div>
+        <div class="step-block"><span class="step-num">3</span> اضغط F6 — شاهد الـ Channel Rack</div>
+        <div class="step-block"><span class="step-num">4</span> اضغط F9 — شاهد الـ Mixer</div>
+        <div class="step-block"><span class="step-num">5</span> انقر مرتين على رقم BPM واكتب 128</div>
+        <div class="step-block"><span class="step-num">6</span> Ctrl+S → احفظ باسم lesson_01</div>
+      </div>
+    </div>
+
+    <div class="section-card card-shortcuts">
+      <div class="card-label">⌨ الشورت كتات الأساسية</div>
+      <div class="card-content">
+        <table class="shortcut-table">
+          <tr><th>الإجراء</th><th>الشورت كت</th></tr>
+          <tr><td>تشغيل/إيقاف</td><td><span class="key">Space</span></td></tr>
+          <tr><td>فتح Playlist</td><td><span class="key">F5</span></td></tr>
+          <tr><td>فتح Channel Rack</td><td><span class="key">F6</span></td></tr>
+          <tr><td>فتح Piano Roll</td><td><span class="key">F7</span></td></tr>
+          <tr><td>فتح Mixer</td><td><span class="key">F9</span></td></tr>
+          <tr><td>حفظ المشروع</td><td><span class="key">Ctrl + S</span></td></tr>
+          <tr><td>تراجع عن خطوة</td><td><span class="key">Ctrl + Z</span></td></tr>
+          <tr><td>إعادة خطوة</td><td><span class="key">Ctrl + Y</span></td></tr>
+          <tr><td>تكبير/تصغير Piano Roll</td><td><span class="key">Ctrl + Scroll</span></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-card card-mistakes">
+      <div class="card-label">⚠ أخطاء المبتدئين</div>
+      <div class="card-content">
+        <ul>
+          <li>فتح جميع النوافذ معاً والضياع — افتح نافذة واحدة فقط في كل مرة.</li>
+          <li>نسيان الحفظ — اضغط Ctrl+S بعد كل تغيير مهم.</li>
+          <li>تجاهل الـ BPM — كل أغنية لها سرعة، Ian Asher يستخدم 128-138.</li>
+          <li>الخوف من الـ Mixer — سنتعلمه خطوة خطوة، لا تلمسه الآن.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-card card-tips">
+      <div class="card-label">✨ نصائح المحترفين</div>
+      <div class="card-content">
+        <ul>
+          <li>استخدم شاشتين: Playlist في الأولى، Piano Roll في الثانية. يضاعف إنتاجيتك.</li>
+          <li>اعمل بـ "Detached" mode للنوافذ حتى تحركها بحرية.</li>
+          <li>حمل FL Studio على SSD وليس HDD — الفرق كبير في السرعة.</li>
+          <li>اضبط Audio Settings: Buffer Size على 512 للاستقرار، أو 128 أثناء العزف.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-card card-homework">
+      <div class="card-label">📝 الواجب والمشروع</div>
+      <div class="card-content">
+        <ul>
+          <li>افتح FL Studio وافتح مشروعاً فارغاً.</li>
+          <li>افتح كل نافذة بالشورت كت وأغلقها — خمس مرات لكل نافذة.</li>
+          <li>اضبط BPM على 128.</li>
+          <li>احفظ المشروع باسم <em>lesson_01_interface</em>.</li>
+          <li>ابحث على YouTube عن "Ian Asher Desire" واستمع مرة كاملة مع التركيز على الطبول فقط.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- LESSON 2 -->
+  <div class="lesson-block" id="m1l2">
+    <div class="lesson-num">الدرس الثاني</div>
+    <div class="lesson-title">Channel Rack — قائمة آلاتك الموسيقية</div>
+
+    <div class="section-card card-why">
+      <div class="card-label">⚡ لماذا يهم؟</div>
+      <div class="card-content"><p>الـ Channel Rack هو المكان الذي تحيا فيه آلاتك. كل صوت تسمعه في أغنية — الكيك، الباس، السينث — موجود هنا كـ "قناة". فهمه يعني أنك تستطيع إضافة أي صوت والتحكم فيه.</p></div>
+    </div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الـ Channel Rack عبارة عن قائمة رأسية. كل صف = قناة = صوت. لكل قناة:</p>
+        <ul>
+          <li><strong>Step Sequencer</strong> — شبكة نقاط (16 خطوة) لبرمجة الإيقاع.</li>
+          <li><strong>اسم الآلة</strong> — انقر عليها لفتح إعداداتها.</li>
+          <li><strong>زر الصوت (مثلث)</strong> — لتشغيل العينة مباشرة.</li>
+          <li><strong>الـ Volume والـ Pan</strong> — مستوى الصوت والتوزيع يمين/يسار.</li>
+        </ul>
+        <p>كل Pattern في الـ Channel Rack يمثل "لحظة" في الأغنية. مثلاً: Pattern 1 هو الـ Intro، Pattern 2 هو الـ Drop.</p>
+      </div>
+    </div>
+
+    <div class="section-card card-steps">
+      <div class="card-label">🎛 الخطوات في FL Studio</div>
+      <div class="card-content">
+        <div class="step-block"><span class="step-num">1</span> افتح Channel Rack بالضغط F6</div>
+        <div class="step-block"><span class="step-num">2</span> انقر بزر الفأرة الأيمن → Add → FL Studio Sampler</div>
+        <div class="step-block"><span class="step-num">3</span> من الـ Browser اسحب عينة كيك (kick) إلى Channel Rack</div>
+        <div class="step-block"><span class="step-num">4</span> في الشبكة (Step Sequencer)، انقر على الخطوات 1, 5, 9, 13</div>
+        <div class="step-block"><span class="step-num">5</span> اضغط Space للتشغيل — ستسمع الكيك</div>
+        <div class="step-block"><span class="step-num">6</span> انقر بزر الأيمن على القناة → Rename — أعطها اسماً واضحاً</div>
+      </div>
+    </div>
+
+    <div class="section-card card-shortcuts">
+      <div class="card-label">⌨ الشورت كتات</div>
+      <div class="card-content">
+        <table class="shortcut-table">
+          <tr><th>الإجراء</th><th>الشورت كت</th></tr>
+          <tr><td>نسخ قناة</td><td><span class="key">Alt + Drag</span></td></tr>
+          <tr><td>حذف قناة</td><td><span class="key">Del</span></td></tr>
+          <tr><td>كتم قناة (Mute)</td><td><span class="key">انقر على اللون الأخضر</span></td></tr>
+          <tr><td>Solo قناة</td><td><span class="key">Alt + Click على LED</span></td></tr>
+          <tr><td>فتح Piano Roll للقناة</td><td><span class="key">F7 بعد اختيارها</span></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-card card-mistakes">
+      <div class="card-label">⚠ أخطاء المبتدئين</div>
+      <div class="card-content">
+        <ul>
+          <li>عدم تسمية القنوات — بعد 20 قناة ستضيع. سمّ كل شيء فوراً.</li>
+          <li>وضع كل شيء في نفس الـ Pattern — لكل جزء من الأغنية Pattern منفصل.</li>
+          <li>حذف القناة عن طريق الخطأ — استخدم Ctrl+Z فوراً.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-card card-tips">
+      <div class="card-label">✨ نصائح المحترفين</div>
+      <div class="card-content">
+        <ul>
+          <li>لوّن القنوات: الطبول باللون الأحمر، الألحان باللون الأزرق، الباس باللون الأخضر.</li>
+          <li>نظّم القنوات في مجموعات: كل الطبول معاً، ثم الألحان، ثم الباس.</li>
+          <li>انقر مرتين على اسم الـ Pattern في الأعلى لإعادة تسميته.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-card card-homework">
+      <div class="card-label">📝 الواجب</div>
+      <div class="card-content">
+        <ul>
+          <li>أضف أربع قنوات: Kick، Snare، Hi-Hat، Bass.</li>
+          <li>لوّن كل قناة بلون مختلف.</li>
+          <li>برمج نمط كيك بسيط: خطوات 1،5،9،13.</li>
+          <li>احفظ بـ اسم <em>lesson_02_channel_rack</em>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- LESSON 3 -->
+  <div class="lesson-block" id="m1l3">
+    <div class="lesson-num">الدرس الثالث</div>
+    <div class="lesson-title">Playlist — خريطة أغنيتك الكاملة</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الـ Playlist هو المكان الذي تجمع فيه كل الـ Patterns وترتبها لتكوّن الأغنية. فكر فيه كـ timeline أفقي:</p>
+        <ul>
+          <li>المحور الأفقي = الوقت (من اليسار لليمين)</li>
+          <li>المحور الرأسي = المسارات (كل صف = نوع من الأصوات)</li>
+          <li>كل مربع ملون = Pattern واحد</li>
+        </ul>
+        <p>أغنية Ian Asher مثلاً تكون هكذا في الـ Playlist:</p>
+        <ul>
+          <li>البار 1-8: Intro (طبول + باد فقط)</li>
+          <li>البار 9-16: Build Up</li>
+          <li>البار 17-32: Drop الأول</li>
+          <li>البار 33-40: Breakdown</li>
+          <li>البار 41-56: Drop الثاني (أقوى)</li>
+          <li>البار 57-64: Outro</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-card card-steps">
+      <div class="card-label">🎛 الخطوات في FL Studio</div>
+      <div class="card-content">
+        <div class="step-block"><span class="step-num">1</span> افتح Playlist بـ F5</div>
+        <div class="step-block"><span class="step-num">2</span> في Channel Rack، اضغط على زر "Draw" (قلم)</div>
+        <div class="step-block"><span class="step-num">3</span> في Playlist، انقر واسحب لوضع Pattern</div>
+        <div class="step-block"><span class="step-num">4</span> انقر بزر الأيمن على مساحة فارغة → Add one more track</div>
+        <div class="step-block"><span class="step-num">5</span> جرب تمديد Pattern بالسحب من حافته اليمنى</div>
+        <div class="step-block"><span class="step-num">6</span> Ctrl+A → يحدد كل شيء، ثم Ctrl+C للنسخ</div>
+      </div>
+    </div>
+
+    <div class="section-card card-shortcuts">
+      <div class="card-label">⌨ الشورت كتات</div>
+      <div class="card-content">
+        <table class="shortcut-table">
+          <tr><th>الإجراء</th><th>الشورت كت</th></tr>
+          <tr><td>أداة الرسم</td><td><span class="key">P</span></td></tr>
+          <tr><td>أداة التحديد</td><td><span class="key">E</span></td></tr>
+          <tr><td>أداة المحو</td><td><span class="key">D</span></td></tr>
+          <tr><td>تكبير</td><td><span class="key">Ctrl + Scroll</span></td></tr>
+          <tr><td>تشغيل من البداية</td><td><span class="key">Enter</span></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-card card-tips">
+      <div class="card-label">✨ نصائح المحترفين</div>
+      <div class="card-content">
+        <ul>
+          <li>استخدم 8 أو 16 بار لكل قسم — هذا هو المعيار الاحترافي.</li>
+          <li>لوّن مسارات الـ Playlist كما لوّنت قنواتك.</li>
+          <li>اضغط على المساحة الفارغة بين Pattern آخر وبداية الأغنية للإبقاء على هيكل نظيف.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-card card-homework">
+      <div class="card-label">📝 الواجب</div>
+      <div class="card-content"><ul><li>ضع الـ Patterns التي صنعتها في الـ Playlist بالترتيب: 8 بار intro + 8 بار drop.</li><li>اضغط Space واستمع للنتيجة.</li></ul></div>
+    </div>
+  </div>
+
+  <!-- LESSON 4 -->
+  <div class="lesson-block" id="m1l4">
+    <div class="lesson-num">الدرس الرابع</div>
+    <div class="lesson-title">Piano Roll — حيث تُوجد الألحان</div>
+
+    <div class="section-card card-why">
+      <div class="card-label">⚡ لماذا يهم؟</div>
+      <div class="card-content"><p>الـ Piano Roll هو أهم أداة في FL Studio. كل لحن جميل سمعته صُنع هنا. في أغنية Desire، لحن السينث الرئيسي ومضة الـ Pad وحركة الباس — كلها رُسمت في Piano Roll.</p></div>
+    </div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الـ Piano Roll يشبه ورقة موسيقى مرئية:</p>
+        <ul>
+          <li>المحور الرأسي = النوتات (الأعلى = أعلى صوتاً)</li>
+          <li>المحور الأفقي = الوقت</li>
+          <li>كل مستطيل ملون = نوتة واحدة</li>
+          <li>طول المستطيل = مدة النوتة</li>
+          <li>ارتفاع المستطيل = الـ Velocity (قوة الضغطة)</li>
+        </ul>
+        <p>في اليسار ستجد بيانو رأسياً — C4 هو الـ Middle C، وهو نقطة البداية.</p>
+      </div>
+    </div>
+
+    <div class="section-card card-steps">
+      <div class="card-label">🎛 الخطوات في FL Studio</div>
+      <div class="card-content">
+        <div class="step-block"><span class="step-num">1</span> في Channel Rack، انقر مرتين على Pattern الـ Synth</div>
+        <div class="step-block"><span class="step-num">2</span> سيفتح Piano Roll</div>
+        <div class="step-block"><span class="step-num">3</span> اضغط Ctrl+A → Delete لمسح أي نوتات موجودة</div>
+        <div class="step-block"><span class="step-num">4</span> تأكد أن أداة Draw (قلم) محددة</div>
+        <div class="step-block"><span class="step-num">5</span> انقر على D4 (حرف ري، رابع أوكتاف) → ضع نوتة</div>
+        <div class="step-block"><span class="step-num">6</span> اضغط Space للاستماع</div>
+        <div class="step-block"><span class="step-num">7</span> جرب انقر بزر الأيمن على نوتة → تحذفها</div>
+      </div>
+    </div>
+
+    <div class="section-card card-shortcuts">
+      <div class="card-label">⌨ الشورت كتات</div>
+      <div class="card-content">
+        <table class="shortcut-table">
+          <tr><th>الإجراء</th><th>الشورت كت</th></tr>
+          <tr><td>تحديد كل النوتات</td><td><span class="key">Ctrl + A</span></td></tr>
+          <tr><td>حذف محدد</td><td><span class="key">Delete</span></td></tr>
+          <tr><td>نقل النوتات نصف درجة</td><td><span class="key">Shift + Up/Down</span></td></tr>
+          <tr><td>نقل النوتات أوكتاف</td><td><span class="key">Ctrl + Up/Down</span></td></tr>
+          <tr><td>نسخ النوتات</td><td><span class="key">Ctrl + C ثم Ctrl + V</span></td></tr>
+          <tr><td>Quantize (تصحيح التوقيت)</td><td><span class="key">Ctrl + Q</span></td></tr>
+          <tr><td>تكبير أفقي</td><td><span class="key">Ctrl + Scroll</span></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-card card-mistakes">
+      <div class="card-label">⚠ أخطاء المبتدئين</div>
+      <div class="card-content">
+        <ul>
+          <li>رسم نوتات عشوائية — ستبدو مخيفة. في الوحدة الثانية ستتعلم النوتات الصحيحة.</li>
+          <li>نسيان Quantize — النوتات التي تُرسم يدوياً قد تكون خارج الشبكة. Ctrl+Q يصحح ذلك.</li>
+          <li>جعل كل النوتات نفس الـ Velocity — الأغاني الاحترافية تتفاوت في القوة.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-card card-homework">
+      <div class="card-label">📝 الواجب</div>
+      <div class="card-content"><ul><li>افتح Piano Roll وارسم أربع نوتات: D4, F4, A4, C5.</li><li>اجعل كل نوتة طولها بار واحد.</li><li>اضغط Space واستمع — هذا هو تركيب Dm (ري الصغير)، الذي سنبني عليه كل شيء.</li></ul></div>
+    </div>
+  </div>
+
+  <!-- LESSON 5 -->
+  <div class="lesson-block" id="m1l5">
+    <div class="lesson-num">الدرس الخامس</div>
+    <div class="lesson-title">Mixer — مكان الميكس والتأثيرات</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الـ Mixer هو المكساج الاحترافي. كل قناة في الـ Channel Rack يجب أن تُوجَّه إلى Mixer Channel خاص بها. هذا يعطيك تحكماً كاملاً:</p>
+        <ul>
+          <li><strong>Volume Fader</strong> — يتحكم في مستوى الصوت</li>
+          <li><strong>Pan Knob</strong> — يوزع الصوت يمين ويسار</li>
+          <li><strong>Insert Effects</strong> — هنا تضيف EQ، Reverb، Compressor</li>
+          <li><strong>Send Channels</strong> — ترسل الصوت إلى قنوات مشتركة</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-card card-steps">
+      <div class="card-label">🎛 الخطوات في FL Studio</div>
+      <div class="card-content">
+        <div class="step-block"><span class="step-num">1</span> افتح Mixer بـ F9</div>
+        <div class="step-block"><span class="step-num">2</span> في Channel Rack، انقر على قناة الكيك</div>
+        <div class="step-block"><span class="step-num">3</span> في أسفل القناة، ستجد رقم Mixer Track — غيّره إلى 1</div>
+        <div class="step-block"><span class="step-num">4</span> الآن الكيك موجه إلى Mixer Channel 1</div>
+        <div class="step-block"><span class="step-num">5</span> في Mixer Channel 1، انقر على "Click here to add effect"</div>
+        <div class="step-block"><span class="step-num">6</span> Fruity Parametric EQ 2 → اختاره</div>
+        <div class="step-block"><span class="step-num">7</span> الآن لديك EQ على الكيك</div>
+      </div>
+    </div>
+
+    <div class="section-card card-tips">
+      <div class="card-label">✨ نصائح المحترفين</div>
+      <div class="card-content">
+        <ul>
+          <li>سمّ كل Mixer Channel باسم الآلة: Kick, Snare, Synth Lead.</li>
+          <li>اجعل Master Channel لا يتجاوز -6dB عند البداية — اتركه هامشاً للماسترينج.</li>
+          <li>استخدم Send Channels للـ Reverb والـ Delay المشترك بين كل الآلات.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-card card-homework">
+      <div class="card-label">📝 الواجب</div>
+      <div class="card-content"><ul><li>وجّه كل قناة في Channel Rack إلى Mixer Channel منفصل.</li><li>سمّ كل Mixer Channel.</li><li>أضف Fruity Parametric EQ 2 على الكيك.</li></ul></div>
+    </div>
+  </div>
+
+  <!-- LESSON 6 -->
+  <div class="lesson-block" id="m1l6">
+    <div class="lesson-num">الدرس السادس</div>
+    <div class="lesson-title">Browser — مكتبة أصواتك</div>
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الـ Browser هو مكتبتك الموسيقية. منه تسحب العينات والبلغينات والـ Presets. مقسم إلى:</p>
+        <ul>
+          <li><strong>Samples</strong> — ملفات الصوت (.wav, .mp3)</li>
+          <li><strong>Instruments</strong> — البلغينات والآلات</li>
+          <li><strong>Projects</strong> — مشاريعك المحفوظة</li>
+          <li><strong>Plugin Database</strong> — كل البلغينات المثبتة</li>
+        </ul>
+      </div>
+    </div>
+    <div class="section-card card-steps">
+      <div class="card-label">🎛 الخطوات</div>
+      <div class="card-content">
+        <div class="step-block"><span class="step-num">1</span> افتح Browser بـ Ctrl+Alt+B أو الأيقونة على اليسار</div>
+        <div class="step-block"><span class="step-num">2</span> Plugin Database → Generators → ابحث عن Vital</div>
+        <div class="step-block"><span class="step-num">3</span> انقر مرتين على Vital لإضافته إلى Channel Rack</div>
+        <div class="step-block"><span class="step-num">4</span> في قسم Samples، تصفح الأصوات الموجودة</div>
+        <div class="step-block"><span class="step-num">5</span> انقر مرة واحدة على عينة للاستماع إليها مسبقاً</div>
+      </div>
+    </div>
+    <div class="section-card card-homework">
+      <div class="card-label">📝 الواجب</div>
+      <div class="card-content"><ul><li>أضف Vital من Browser إلى Channel Rack.</li><li>استمع لعشر عينات مختلفة في قسم Samples.</li></ul></div>
+    </div>
+  </div>
+
+  <!-- LESSON 7 -->
+  <div class="lesson-block" id="m1l7">
+    <div class="lesson-num">الدرس السابع</div>
+    <div class="lesson-title">Automation — التحكم التلقائي بكل شيء</div>
+
+    <div class="section-card card-why">
+      <div class="card-label">⚡ لماذا يهم؟</div>
+      <div class="card-content"><p>الـ Automation هو سر الأغاني التي "تتحرك" وتشعر بالحياة. في Desire، تلاحظ أن الصوت يكبر تدريجياً قبل الدروب — هذا Automation. الفيلتر الذي يفتح تدريجياً — هذا Automation أيضاً.</p></div>
+    </div>
+
+    <div class="section-card card-steps">
+      <div class="card-label">🎛 الخطوات في FL Studio</div>
+      <div class="card-content">
+        <div class="step-block"><span class="step-num">1</span> في Mixer، انقر بزر الأيمن على Volume Fader لأي قناة</div>
+        <div class="step-block"><span class="step-num">2</span> اختر "Create automation clip"</div>
+        <div class="step-block"><span class="step-num">3</span> في Playlist ستجد Automation Clip جديد</div>
+        <div class="step-block"><span class="step-num">4</span> انقر مرتين لفتحه</div>
+        <div class="step-block"><span class="step-num">5</span> ارسم منحنى يصعد من 0 إلى 100% على مدى 4 بارات</div>
+        <div class="step-block"><span class="step-num">6</span> اضغط Space — ستسمع الصوت يكبر تدريجياً</div>
+      </div>
+    </div>
+
+    <div class="section-card card-tips">
+      <div class="card-label">✨ نصائح المحترفين</div>
+      <div class="card-content">
+        <ul>
+          <li>أي معلمة في FL Studio يمكن أتمتتها — Volume، Pan، Filter، Reverb.</li>
+          <li>Automation Curves (المنحنيات) تبدو أكثر احترافية من الخطوط المستقيمة.</li>
+          <li>أضف Tension إلى المنحنى للحصول على شكل أكثر موسيقية.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- LESSON 8 -->
+  <div class="lesson-block" id="m1l8">
+    <div class="lesson-num">الدرس الثامن</div>
+    <div class="lesson-title">تنظيم المشاريع — الفرق بين المبتدئ والمحترف</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>المنتج المحترف ينتج بشكل أسرع لأن مشاريعه منظمة. هيكل المشروع الاحترافي:</p>
+        <ul>
+          <li><strong>مجلد المشروع</strong>: <em>اسم_الأغنية_YYYYMMDD</em></li>
+          <li>داخله: مجلد Samples، مجلد Bounces، المشروع الرئيسي .flp</li>
+          <li>احفظ نسخة جديدة كل ساعة: <em>song_v01، song_v02</em></li>
+        </ul>
+        <p>في FL Studio نفسه:</p>
+        <ul>
+          <li>لوّن المسارات: الطبول أحمر، الألحان أزرق، الباس أخضر، التأثيرات رمادي</li>
+          <li>سمّ كل Pattern: "Intro Drums"، "Drop Chord"</li>
+          <li>استخدم Marker في الـ Playlist لتحديد أقسام الأغنية</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-card card-shortcuts">
+      <div class="card-label">⌨ شورت كتات التنظيم</div>
+      <div class="card-content">
+        <table class="shortcut-table">
+          <tr><th>الإجراء</th><th>الشورت كت</th></tr>
+          <tr><td>إضافة Marker في Playlist</td><td><span class="key">Alt + T</span></td></tr>
+          <tr><td>حفظ نسخة جديدة</td><td><span class="key">Ctrl + N</span></td></tr>
+          <tr><td>Zip Project (حفظ مع الملفات)</td><td><span class="key">File → Export → Zip</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ MODULE 2 ═══════════════════ -->
+<div class="module-block" id="module2">
+  <div class="module-header">
+    <div class="module-num">الوحدة الثانية</div>
+    <div class="module-title">نظرية الموسيقى لـ Dance Pop</div>
+    <div class="module-desc">لا تحتاج أن تقرأ النوتات الموسيقية. تحتاج فقط أن تفهم القواعد التي تجعل الأغاني تبكيك أو تجعلك ترقص. هذه القواعد.</div>
+  </div>
+
+  <!-- LESSON 1 -->
+  <div class="lesson-block" id="m2l1">
+    <div class="lesson-num">الدرس الأول</div>
+    <div class="lesson-title">السلالم الصغيرة (Minor Scales) — لغة العواطف</div>
+
+    <div class="section-card card-why">
+      <div class="card-label">⚡ لماذا يهم؟</div>
+      <div class="card-content"><p>كل أغنية مؤثرة من Ian Asher مبنية على سلّم صغير. السلّم هو القاعدة التي تحدد أي نوتات "تجوز" وأيها تبدو خاطئة. Desire بالذات في D Minor — ري الصغير. من تعرف السلم، لن تكتب نوتة غلط أبداً.</p></div>
+    </div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>السلّم الصغير الطبيعي (Natural Minor) يتكون من 7 نوتات بفواصل محددة:</p>
+        <p><strong>الصيغة:</strong> Whole – Half – Whole – Whole – Half – Whole – Whole</p>
+        <p><strong>D Minor (ري صغير) — النوتات:</strong></p>
+        <div class="scale-row">
+          <span class="scale-note root">D</span>
+          <span class="scale-note normal">E</span>
+          <span class="scale-note normal">F</span>
+          <span class="scale-note normal">G</span>
+          <span class="scale-note normal">A</span>
+          <span class="scale-note highlight">A♭/B♭</span>
+          <span class="scale-note normal">C</span>
+          <span class="scale-note root">D</span>
+        </div>
+        <p><strong>A Minor (لا صغير) — النوتات:</strong></p>
+        <div class="scale-row">
+          <span class="scale-note root">A</span>
+          <span class="scale-note normal">B</span>
+          <span class="scale-note normal">C</span>
+          <span class="scale-note normal">D</span>
+          <span class="scale-note normal">E</span>
+          <span class="scale-note normal">F</span>
+          <span class="scale-note normal">G</span>
+          <span class="scale-note root">A</span>
+        </div>
+        <h4>السلّمات الأكثر استخداماً في الأسلوب:</h4>
+        <ul>
+          <li><strong>D Minor</strong> — غامق، عاطفي، حزين (Desire)</li>
+          <li><strong>A Minor</strong> — مؤثر، شائع جداً في Dance Pop</li>
+          <li><strong>C Minor</strong> — دراماتيكي، قوي</li>
+          <li><strong>F# Minor</strong> — بارد، سينمائي</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-card card-steps">
+      <div class="card-label">🎛 التطبيق في Piano Roll</div>
+      <div class="card-content">
+        <div class="step-block"><span class="step-num">1</span> افتح Piano Roll</div>
+        <div class="step-block"><span class="step-num">2</span> في النافذة: ALT+S → Scale Highlighting</div>
+        <div class="step-block"><span class="step-num">3</span> اختر D وMinor → ستتلوّن النوتات الصحيحة باللون الأصفر</div>
+        <div class="step-block"><span class="step-num">4</span> الآن كل ما ترسمه على النوتات الملوّنة يكون صحيحاً</div>
+      </div>
+    </div>
+
+    <div class="section-card card-homework">
+      <div class="card-label">📝 الواجب</div>
+      <div class="card-content"><ul><li>في Piano Roll، فعّل Scale Highlighting على D Minor.</li><li>ارسم نوتات D4, E4, F4, G4, A4, Bb4, C5, D5 بالتسلسل.</li><li>استمع لصوت السلّم. هذا هو صوت الموسيقى التي ستصنعها.</li></ul></div>
+    </div>
+  </div>
+
+  <!-- LESSON 2 -->
+  <div class="lesson-block" id="m2l2">
+    <div class="lesson-num">الدرس الثاني</div>
+    <div class="lesson-title">الأبعاد (Intervals) — المسافات بين النوتات</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>البُعد هو المسافة بين نوتتين. كل بُعد له "شعور" مختلف:</p>
+        <table class="shortcut-table">
+          <tr><th>البُعد</th><th>المسافة (نصف درجات)</th><th>الشعور</th><th>مثال</th></tr>
+          <tr><td>Minor 2nd</td><td>1</td><td>توتر شديد</td><td>E → F</td></tr>
+          <tr><td>Major 2nd</td><td>2</td><td>حركة عادية</td><td>D → E</td></tr>
+          <tr><td>Minor 3rd</td><td>3</td><td>حزن، حنين</td><td>D → F</td></tr>
+          <tr><td>Major 3rd</td><td>4</td><td>فرح، ضوء</td><td>D → F#</td></tr>
+          <tr><td>Perfect 4th</td><td>5</td><td>استقرار</td><td>D → G</td></tr>
+          <tr><td>Perfect 5th</td><td>7</td><td>قوة، ملكية</td><td>D → A</td></tr>
+          <tr><td>Octave</td><td>12</td><td>تأكيد كامل</td><td>D4 → D5</td></tr>
+        </table>
+        <p>في Dance Pop، الـ Minor 3rd والـ Perfect 5th هما الأكثر استخداماً لبناء الكوردات.</p>
+      </div>
+    </div>
+
+    <div class="section-card card-homework">
+      <div class="card-label">📝 الواجب</div>
+      <div class="card-content"><ul><li>في Piano Roll، ارسم D4 مع F4 معاً في نفس الوقت — هذا Minor 3rd. استمع.</li><li>ارسم D4 مع F#4 — هذا Major 3rd. قارن الشعور.</li><li>D4 مع A4 — هذا Perfect 5th. لاحظ القوة.</li></ul></div>
+    </div>
+  </div>
+
+  <!-- LESSON 3 -->
+  <div class="lesson-block" id="m2l3">
+    <div class="lesson-num">الدرس الثالث</div>
+    <div class="lesson-title">تراكيب الكوردات — قلب الأغنية</div>
+
+    <div class="section-card card-why">
+      <div class="card-label">⚡ لماذا يهم؟</div>
+      <div class="card-content"><p>الـ Chord Progression (تركيب الكوردات) هو "قصة" الأغنية العاطفية. الـ Progression المستخدم في Desire وBlack Out Days هو نفسه في آلاف الأغاني الناجحة. تعلّمه = تعلّم كيف تصنع موسيقى مؤثرة.</p></div>
+    </div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الكورد = ثلاث نوتات أو أكثر معاً. في D Minor:</p>
+        <div class="chord-grid">
+          <div class="chord-card">
+            <div class="chord-name">i — Dm</div>
+            <div class="chord-notes">D · F · A</div>
+            <div class="chord-feeling">منزل، حنين</div>
+          </div>
+          <div class="chord-card">
+            <div class="chord-name">III — F</div>
+            <div class="chord-notes">F · A · C</div>
+            <div class="chord-feeling">أمل، انطلاق</div>
+          </div>
+          <div class="chord-card">
+            <div class="chord-name">VII — C</div>
+            <div class="chord-notes">C · E · G</div>
+            <div class="chord-feeling">تعليق، توقع</div>
+          </div>
+          <div class="chord-card">
+            <div class="chord-name">iv — Gm</div>
+            <div class="chord-notes">G · Bb · D</div>
+            <div class="chord-feeling">حزن عميق</div>
+          </div>
+          <div class="chord-card">
+            <div class="chord-name">v — Am</div>
+            <div class="chord-notes">A · C · E</div>
+            <div class="chord-feeling">توتر خفيف</div>
+          </div>
+          <div class="chord-card">
+            <div class="chord-name">VI — Bb</div>
+            <div class="chord-notes">Bb · D · F</div>
+            <div class="chord-feeling">دافئ، عاطفي</div>
+          </div>
+        </div>
+
+        <h4>الـ Progressions الأكثر استخداماً في هذا الأسلوب:</h4>
+        <p><strong>Progression 1 (الذهبي):</strong></p>
+        <div class="chord-grid">
+          <div class="chord-card"><div class="chord-name">i</div><div class="chord-notes">Dm</div></div>
+          <div class="chord-card"><div class="chord-name">VI</div><div class="chord-notes">Bb</div></div>
+          <div class="chord-card"><div class="chord-name">III</div><div class="chord-notes">F</div></div>
+          <div class="chord-card"><div class="chord-name">VII</div><div class="chord-notes">C</div></div>
+        </div>
+        <p>هذا هو الـ Progression الموجود في آلاف الأغاني الناجحة، ومشابه لما في Desire.</p>
+
+        <p><strong>Progression 2 (الدرامي):</strong></p>
+        <div class="chord-grid">
+          <div class="chord-card"><div class="chord-name">i</div><div class="chord-notes">Dm</div></div>
+          <div class="chord-card"><div class="chord-name">iv</div><div class="chord-notes">Gm</div></div>
+          <div class="chord-card"><div class="chord-name">i</div><div class="chord-notes">Dm</div></div>
+          <div class="chord-card"><div class="chord-name">VII</div><div class="chord-notes">C</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card card-steps">
+      <div class="card-label">🎛 التطبيق في Piano Roll</div>
+      <div class="card-content">
+        <div class="step-block"><span class="step-num">1</span> افتح Piano Roll على قناة السينث</div>
+        <div class="step-block"><span class="step-num">2</span> في البار 1: ارسم D4+F4+A4 معاً (كورد Dm)</div>
+        <div class="step-block"><span class="step-num">3</span> في البار 2: ارسم Bb3+D4+F4 معاً (كورد Bb)</div>
+        <div class="step-block"><span class="step-num">4</span> في البار 3: ارسم F3+A3+C4 معاً (كورد F)</div>
+        <div class="step-block"><span class="step-num">5</span> في البار 4: ارسم C3+E3+G3 معاً (كورد C)</div>
+        <div class="step-block"><span class="step-num">6</span> اضغط Space واستمع — هذا هو قلب موسيقتك</div>
+      </div>
+    </div>
+
+    <div class="section-card card-mistakes">
+      <div class="card-label">⚠ أخطاء المبتدئين</div>
+      <div class="card-content">
+        <ul>
+          <li>وضع الكوردات في وضع مرتفع جداً — ابدأ حول أوكتاف 3-4.</li>
+          <li>استخدام كوردات خارج السلّم — استخدم Scale Highlighting دائماً.</li>
+          <li>تغيير الـ Progression في كل مقطع — ابق على نفس الـ Progression وغيّر اللحن فقط.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- LESSON 4 -->
+  <div class="lesson-block" id="m2l4">
+    <div class="lesson-num">الدرس الرابع</div>
+    <div class="lesson-title">Voice Leading — كيف تتحرك الكوردات بنعومة</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الـ Voice Leading يعني أن كل نوتة في الكورد تنتقل إلى أقرب نوتة في الكورد التالي. هذا يجعل الانتقال بين الكوردات سلساً وناعماً.</p>
+        <p><strong>مثال سيء:</strong> Dm (D3+F3+A3) → Bb (Bb2+D3+F3) — تقفز الـ Root بعيداً.</p>
+        <p><strong>مثال جيد:</strong> Dm (D4+F4+A4) → Bb (Bb3+D4+F4) — كل نوتة تنتقل خطوة واحدة أو تبقى في مكانها.</p>
+        <p>القاعدة: ابقِ النوتات المشتركة ثابتة، وحرّك الباقي بأقل خطوة ممكنة.</p>
+      </div>
+    </div>
+
+    <div class="section-card card-tips">
+      <div class="card-label">✨ نصائح المحترفين</div>
+      <div class="card-content">
+        <ul>
+          <li>استخدم الـ Inversions (قلب الكورد) لتحسين الـ Voice Leading.</li>
+          <li>مثلاً، بدل Bb (Bb3+D4+F4)، استخدم Bb/D (D3+F3+Bb3) — تبدأ بالـ D وتنتقل بنعومة.</li>
+          <li>المنتجون المحترفون لا يضعون الكوردات في "root position" دائماً — يقلبونها للنعومة.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- LESSON 5 -->
+  <div class="lesson-block" id="m2l5">
+    <div class="lesson-num">الدرس الخامس</div>
+    <div class="lesson-title">حركة الباس — أساس كل شيء</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الباس يتبع عادةً الـ Root Note (النوتة الأساسية) لكل كورد. في الـ Progression: Dm → Bb → F → C، الباس يعزف: D → Bb → F → C.</p>
+        <h4>أنماط حركة الباس الشائعة:</h4>
+        <ul>
+          <li><strong>Root Motion</strong> — الباس على النوتة الأساسية فقط (أبسط وأنظف)</li>
+          <li><strong>Walkdown</strong> — الباس ينزل تدريجياً: D → C → Bb → A</li>
+          <li><strong>Chromatic Walk</strong> — الباس يتحرك بنصف درجة: D → C# → C → B</li>
+          <li><strong>Pedal Note</strong> — الباس يبقى على نوتة ثابتة بينما الكوردات تتغير فوقه</li>
+        </ul>
+        <p>في Dance Pop، الأكثر استخداماً هو <strong>Root Motion</strong> مع <strong>Walkdown</strong> قبل الدروب.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LESSON 6 -->
+  <div class="lesson-block" id="m2l6">
+    <div class="lesson-num">الدرس السادس</div>
+    <div class="lesson-title">الإيقاع — نبض الأغنية</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الإيقاع في Dance Pop مبني على 4/4 — أربع نبضات في كل بار.</p>
+        <table class="shortcut-table">
+          <tr><th>النبضة</th><th>اسمها</th><th>الطبل</th></tr>
+          <tr><td>1</td><td>Downbeat</td><td>Kick قوي</td></tr>
+          <tr><td>2</td><td>Offbeat</td><td>Snare/Clap</td></tr>
+          <tr><td>3</td><td>Downbeat</td><td>Kick</td></tr>
+          <tr><td>4</td><td>Offbeat</td><td>Snare/Clap</td></tr>
+        </table>
+        <p><strong>الـ Syncopation</strong>: عندما تضع نوتات بين النبضات الرئيسية. هذا يعطي الإحساس بالتأرجح والجروف.</p>
+        <p><strong>الـ Swing</strong>: تأخير كل نوتة ثانية بنسبة صغيرة. يجعل الإيقاع يبدو إنسانياً.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LESSON 7 -->
+  <div class="lesson-block" id="m2l7">
+    <div class="lesson-num">الدرس السابع</div>
+    <div class="lesson-title">الهارموني العاطفي — كيف تصنع أغنية تبكي الناس</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>المنتجون المحترفون يستخدمون تقنيات هارمونية لرفع الإحساس العاطفي:</p>
+        <ul>
+          <li><strong>Deceptive Cadence</strong>: بدل العودة للـ Root، اذهب إلى كورد مفاجئ (VI بدل i). يخلق لحظة صدمة عاطفية.</li>
+          <li><strong>Borrowed Chords</strong>: استعر كورداً من السلّم الكبير (مثل IV Major في سياق Minor). يضيف ضوءاً مفاجئاً.</li>
+          <li><strong>Suspended Chords (sus2, sus4)</strong>: تحذف الـ 3rd. يخلق شعور "تعليق" وتوقع.</li>
+          <li><strong>Add9 Chords</strong>: تضيف الـ 9th. صوت يشبه أغاني The Midnight.</li>
+        </ul>
+        <p><strong>مثال احترافي:</strong> Dm → Bb → F → Csus4 → C — الـ Csus4 قبل C يخلق لحظة توتر جميلة.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ MODULE 3 ═══════════════════ -->
+<div class="module-block" id="module3">
+  <div class="module-header">
+    <div class="module-num">الوحدة الثالثة</div>
+    <div class="module-title">كتابة الألحان الاحترافية</div>
+    <div class="module-desc">اللحن هو ما يبقى في ذاكرة المستمع بعد انتهاء الأغنية. هنا تتعلم كيف تكتب ألحاناً تعلق في الأذن.</div>
+  </div>
+
+  <div class="lesson-block" id="m3l1">
+    <div class="lesson-num">الدرس الأول</div>
+    <div class="lesson-title">الألحان العاطفية — الـ Hook الذي لا يُنسى</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الـ Hook هو اللحن الذي يتكرر في ذهنك بعد الأغنية. خصائص الـ Hook الجيد:</p>
+        <ul>
+          <li><strong>قصير وقابل للتذكر</strong> — 4-8 نوتات كافية</li>
+          <li><strong>يبدأ من الـ Root أو الـ 5th</strong> — هذا يعطي الاستقرار</li>
+          <li><strong>له قمة واحدة (Peak)</strong> — نوتة واحدة أعلى من الباقي</li>
+          <li><strong>يعود للراحة</strong> — ينتهي على نوتة من الكورد الحالي</li>
+        </ul>
+        <h4>قاعدة الـ 3+1:</h4>
+        <p>كل جملة لحنية = 3 نوتات صاعدة + 1 نوتة نازلة. أو 3 نوتات ثابتة + قفزة مفاجئة. هذا "التنفس" يجعل اللحن طبيعياً.</p>
+        <h4>أنواع حركة اللحن:</h4>
+        <ul>
+          <li><strong>Stepwise</strong>: تتحرك درجة درجة (D→E→F→G). ناعم وسلس.</li>
+          <li><strong>Skip</strong>: تقفز ثلاث درجات. يضيف إثارة.</li>
+          <li><strong>Leap</strong>: تقفز أكثر من أربع درجات. يصنع لحظة دراماتيكية.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-card card-steps">
+      <div class="card-label">🎛 خطوات كتابة أول Hook</div>
+      <div class="card-content">
+        <div class="step-block"><span class="step-num">1</span> في Piano Roll، فعّل D Minor Scale Highlighting</div>
+        <div class="step-block"><span class="step-num">2</span> ابدأ من D5 (نوتة الـ Root في الأوكتاف العالي)</div>
+        <div class="step-block"><span class="step-num">3</span> ارسم: D5(بار كامل) → C5 → A4 → F4 → A4 → D5</div>
+        <div class="step-block"><span class="step-num">4</span> اجعل كل نوتة طولها نصف بار</div>
+        <div class="step-block"><span class="step-num">5</span> استمع — هل يبدو مألوفاً؟ جيد. هذا مقصود.</div>
+        <div class="step-block"><span class="step-num">6</span> جرب تغيير إيقاع النوتات مع بقاء النوتات نفسها</div>
+      </div>
+    </div>
+
+    <div class="section-card card-tips">
+      <div class="card-label">✨ نصائح المحترفين</div>
+      <div class="card-content">
+        <ul>
+          <li>غنّ اللحن بفمك أولاً قبل أن ترسمه. إذا لم تستطع غناءه، المستمع لن يتذكره.</li>
+          <li>اترك "مساحات" صامتة في اللحن — الصمت جزء من الموسيقى.</li>
+          <li>ابدأ اللحن قبل النبضة الأولى بنصف ثمرة (pickup note) — يجعله أكثر حيوية.</li>
+          <li>في أسلوب Ian Asher، اللحن يبدأ عادة على الـ 5th أو 3rd وليس الـ Root.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m3l2">
+    <div class="lesson-num">الدرس الثاني</div>
+    <div class="lesson-title">Pads والأجواء — الخلفية العاطفية</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الـ Pad هو الصوت الواسع الذي يملأ الفضاء خلف اللحن. في Dance Pop، الـ Pad هو "المشاعر" بينما اللحن هو "الكلام".</p>
+        <h4>خصائص الـ Pad الجيد:</h4>
+        <ul>
+          <li><strong>Attack بطيء</strong> — يصعد الصوت ببطء ويخلق شعور "يبزغ"</li>
+          <li><strong>Release طويل</strong> — ينتهي ببطء ولا يقطع فجأة</li>
+          <li><strong>Reverb كبير</strong> — يملأ المساحة الثلاثية الأبعاد</li>
+          <li><strong>Voicing واسع</strong> — النوتات منتشرة على عدة أوكتافات</li>
+        </ul>
+        <h4>أنواع Pads في هذا الأسلوب:</h4>
+        <ul>
+          <li><strong>Warm Pad</strong> — ناعم، دافئ، مثل String Pad. للـ Verse والـ Breakdown.</li>
+          <li><strong>Bright Pad</strong> — أكثر لمعاناً. للـ Chorus والـ Drop.</li>
+          <li><strong>Dark Pad</strong> — غامق، يخلق توتراً. للـ Intro والـ Build.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-card card-steps">
+      <div class="card-label">🎛 صنع Pad بـ LABS</div>
+      <div class="card-content">
+        <div class="step-block"><span class="step-num">1</span> افتح Browser → LABS (بعد تثبيته)</div>
+        <div class="step-block"><span class="step-num">2</span> ابحث عن "Soft Piano" أو "Strings" أو "Choir"</div>
+        <div class="step-block"><span class="step-num">3</span> أضفه إلى Channel Rack</div>
+        <div class="step-block"><span class="step-num">4</span> في Piano Roll، ارسم الكوردات: Dm, Bb, F, C كل 4 بارات</div>
+        <div class="step-block"><span class="step-num">5</span> اجعل طول كل كورد 4 بارات كاملة</div>
+        <div class="step-block"><span class="step-num">6</span> في Mixer، أضف Valhalla Supermassive على Send Channel</div>
+        <div class="step-block"><span class="step-num">7</span> اضبط Reverb Mode على "Gemini" وWet على 40%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m3l3">
+    <div class="lesson-num">الدرس الثالث</div>
+    <div class="lesson-title">Bell Sounds — نقاط التوهج في الأغنية</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>أصوات الـ Bell هي النوتات المعزولة العالية التي تضيف لمعاناً للأغنية. تستخدم عادة للـ Counter Melody أو للتزيين. في أسلوب Ian Asher وThe Midnight، Bell قصيرة وسريعة الاختفاء مع Reverb كثيف.</p>
+        <h4>خصائص Bell جيد:</h4>
+        <ul>
+          <li>Attack سريع جداً (0ms تقريباً)</li>
+          <li>Decay سريع أيضاً</li>
+          <li>Sustain منعدم أو ضئيل</li>
+          <li>Reverb كبير جداً (70-100% wet)</li>
+          <li>تعمل في الـ Upper Register (C5 فما فوق)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m3l4">
+    <div class="lesson-num">الدرس الرابع</div>
+    <div class="lesson-title">Counter Melodies — صوت يحاور صوتاً</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الـ Counter Melody هي لحن ثانٍ يعمل مع اللحن الرئيسي لكنه مختلف عنه. يملأ "الفجوات" التي يتركها اللحن الرئيسي.</p>
+        <p>القاعدة: عندما يصمت اللحن الرئيسي، يتحدث الـ Counter Melody.</p>
+        <h4>كيف تكتب Counter Melody:</h4>
+        <ol>
+          <li>ارسم اللحن الرئيسي أولاً.</li>
+          <li>ابحث عن الفجوات الصامتة.</li>
+          <li>في تلك الفجوات، ارسم نوتات مكملة من نفس السلّم.</li>
+          <li>تأكد أن الصوتين لا يتصادمان — بينهم فضاء تردد كافٍ.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m3l5">
+    <div class="lesson-num">الدرس الخامس</div>
+    <div class="lesson-title">Call & Response — محادثة موسيقية</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>هو أسلوب موسيقي يشبه المحادثة: آلة "تتكلم" ثم آلة أخرى "تجاوب". مثال:</p>
+        <ul>
+          <li><strong>Call (السؤال):</strong> الـ Synth Lead يعزف جملة تنتهي على نوتة "معلقة"</li>
+          <li><strong>Response (الجواب):</strong> الـ Pad أو Bell يرد بجملة قصيرة تنهي الفكرة</li>
+        </ul>
+        <p>هذا التقنية شائعة جداً في Dance Pop لأنها تخلق "حياة" داخل الأغنية حتى بدون صوت بشري.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ MODULE 4 ═══════════════════ -->
+<div class="module-block" id="module4">
+  <div class="module-header">
+    <div class="module-num">الوحدة الرابعة</div>
+    <div class="module-title">تصميم الصوت باستخدام Vital</div>
+    <div class="module-desc">Vital هو أقوى سينث مجاني في العالم. هنا تتعلم كيف تصنع أي صوت تريده من الصفر.</div>
+  </div>
+
+  <div class="lesson-block" id="m4l1">
+    <div class="lesson-num">الدرس الأول</div>
+    <div class="lesson-title">واجهة Vital — كل زر ومعناه</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية — أجزاء Vital الرئيسية</div>
+      <div class="card-content">
+        <h4>1. Oscillators (المولّدات)</h4>
+        <p>هنا يُولد الصوت. Vital فيه 3 Oscillators:</p>
+        <ul>
+          <li><strong>OSC 1/2/3</strong> — كل واحد يمكن أن يكون موجة مختلفة</li>
+          <li><strong>Wavetable</strong> — الموجة التي يعزفها. ابدأ بـ "Saw Wave" أو "Square Wave"</li>
+          <li><strong>Level</strong> — مستوى صوت هذا الـ Oscillator</li>
+          <li><strong>Pan</strong> — توزيعه يمين/يسار</li>
+          <li><strong>Tune</strong> — ضبط التردد. Coarse = درجات، Fine = أجزاء من الدرجة</li>
+          <li><strong>Unison</strong> — يضاعف الصوت لأصوات متعددة. القيمة 2-8 يعطي صوت "ضخم"</li>
+          <li><strong>Detune</strong> — يزحزح الـ Unison قليلاً. يعطي صوت Chorus طبيعي</li>
+        </ul>
+
+        <h4>2. Envelope (ADSR)</h4>
+        <p>يتحكم في شكل الصوت عبر الزمن:</p>
+        <ul>
+          <li><strong>A (Attack)</strong> — وقت صعود الصوت من 0 إلى الذروة. سريع=snap، بطيء=pad</li>
+          <li><strong>D (Decay)</strong> — وقت النزول من الذروة للـ Sustain</li>
+          <li><strong>S (Sustain)</strong> — مستوى الصوت أثناء الضغط على المفتاح</li>
+          <li><strong>R (Release)</strong> — وقت تلاشي الصوت بعد رفع الإصبع</li>
+        </ul>
+
+        <h4>3. Filter</h4>
+        <p>يغير "لون" الصوت بحذف بعض الترددات:</p>
+        <ul>
+          <li><strong>Cutoff</strong> — تردد القطع. قيمة منخفضة=صوت دافئ، عالية=صوت حاد</li>
+          <li><strong>Resonance</strong> — يبرز الترددات حول نقطة الـ Cutoff. يصنع صوت "واو"</li>
+          <li><strong>Low Pass (LP)</strong> — يتركُ الترددات المنخفضة ويقطع العالية. الأكثر استخداماً</li>
+          <li><strong>High Pass (HP)</strong> — عكسه</li>
+        </ul>
+
+        <h4>4. LFO (Low Frequency Oscillator)</h4>
+        <p>موجة بطيئة تتحكم في معلمات أخرى. مثلاً: LFO يحرّك الـ Cutoff لتصنع تأثير "vibration" أو صوت يتموج.</p>
+
+        <h4>5. Effects</h4>
+        <p>Vital فيه تأثيرات داخلية: Reverb, Delay, Chorus, Distortion, Flanger.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m4l2">
+    <div class="lesson-num">الدرس الثاني</div>
+    <div class="lesson-title">صنع Pad احترافي من الصفر</div>
+
+    <div class="section-card card-steps">
+      <div class="card-label">🎛 خطوات صنع Pad بـ Vital</div>
+      <div class="card-content">
+        <div class="step-block"><span class="step-num">1</span> افتح Vital → New Default Preset</div>
+        <div class="step-block"><span class="step-num">2</span> OSC 1: Wavetable = "Analog Strings" أو "Soft Saw"</div>
+        <div class="step-block"><span class="step-num">3</span> OSC 1: Unison = 4, Detune = 0.3</div>
+        <div class="step-block"><span class="step-num">4</span> Envelope 1: Attack = 800ms, Decay = 500ms, Sustain = 80%, Release = 1200ms</div>
+        <div class="step-block"><span class="step-num">5</span> Filter: Low Pass, Cutoff = 70%, Resonance = 10%</div>
+        <div class="step-block"><span class="step-num">6</span> Effects → Reverb: Room Size = 70, Damping = 40%, Wet = 35%</div>
+        <div class="step-block"><span class="step-num">7</span> Effects → Chorus: Rate = 0.5Hz, Depth = 30%, Wet = 40%</div>
+        <div class="step-block"><span class="step-num">8</span> اضغط نوتة واستمع — هذا هو Pad الاحترافي</div>
+      </div>
+    </div>
+    <div class="section-card card-tips">
+      <div class="card-label">✨ نصائح المحترفين</div>
+      <div class="card-content">
+        <ul>
+          <li>أضف LFO يتحكم في Cutoff بسرعة بطيئة جداً (0.1Hz) — يجعل الـ Pad "يتنفس".</li>
+          <li>استخدم OSC 2 مضبوط على +1 أوكتاف لإضافة لمعان.</li>
+          <li>الـ Pad في الميكس يجب أن يكون في الـ Mid-Range (400Hz-4kHz) — احذف الـ Bass والـ Highs.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m4l3">
+    <div class="lesson-num">الدرس الثالث</div>
+    <div class="lesson-title">صنع Pluck — صوت النتف الحاد</div>
+
+    <div class="section-card card-steps">
+      <div class="card-label">🎛 خطوات صنع Pluck</div>
+      <div class="card-content">
+        <div class="step-block"><span class="step-num">1</span> OSC 1: Wavetable = "Saw" أو "Triangle"</div>
+        <div class="step-block"><span class="step-num">2</span> Envelope 1: Attack = 0ms, Decay = 300ms, Sustain = 0%, Release = 200ms</div>
+        <div class="step-block"><span class="step-num">3</span> Filter: Low Pass, Cutoff = 60%</div>
+        <div class="step-block"><span class="step-num">4</span> Envelope 2 → يتحكم في Cutoff: Attack = 0ms, Decay = 200ms, Sustain = 0%</div>
+        <div class="step-block"><span class="step-num">5</span> اسحب Envelope 2 إلى Cutoff (انقر على Cutoff بزر الأيمن → Link to Env 2)</div>
+        <div class="step-block"><span class="step-num">6</span> اضبط قيمة الـ Link = +50% (Cutoff يفتح مع بداية النوتة ثم ينغلق)</div>
+        <div class="step-block"><span class="step-num">7</span> Effects → Reverb: Wet = 20%, وDelay: Sync = 1/8</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m4l4">
+    <div class="lesson-num">الدرس الرابع</div>
+    <div class="lesson-title">صنع Synth Lead — الصوت الرئيسي</div>
+
+    <div class="section-card card-steps">
+      <div class="card-label">🎛 خطوات صنع Lead احترافي</div>
+      <div class="card-content">
+        <div class="step-block"><span class="step-num">1</span> OSC 1: Wavetable = "Saw", Level = 100%</div>
+        <div class="step-block"><span class="step-num">2</span> OSC 2: Wavetable = "Saw", Tune = +7 semitones (خامس)</div>
+        <div class="step-block"><span class="step-num">3</span> OSC 2: Level = 60%</div>
+        <div class="step-block"><span class="step-num">4</span> Envelope 1: Attack = 10ms, Decay = 200ms, Sustain = 80%, Release = 300ms</div>
+        <div class="step-block"><span class="step-num">5</span> Filter: Low Pass, Cutoff = 75%, Resonance = 25%</div>
+        <div class="step-block"><span class="step-num">6</span> LFO 1: Rate = 5Hz, يتحكم في Pitch بمقدار 0.5 — هذا الـ Vibrato</div>
+        <div class="step-block"><span class="step-num">7</span> Effects → Distortion: Drive = 20% (يضيف "دفئاً")</div>
+        <div class="step-block"><span class="step-num">8</span> Unison = 2, Detune = 0.2</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m4l5">
+    <div class="lesson-num">الدرس الخامس</div>
+    <div class="lesson-title">صنع Bass — القاعدة التي تحرك الجسم</div>
+
+    <div class="section-card card-steps">
+      <div class="card-label">🎛 خطوات صنع Bass</div>
+      <div class="card-content">
+        <div class="step-block"><span class="step-num">1</span> OSC 1: Wavetable = "Square" أو "Saw"</div>
+        <div class="step-block"><span class="step-num">2</span> Tune: اخفض الأوكتاف لـ -1 أو -2</div>
+        <div class="step-block"><span class="step-num">3</span> Envelope 1: Attack = 5ms, Decay = 150ms, Sustain = 60%, Release = 100ms</div>
+        <div class="step-block"><span class="step-num">4</span> Filter: Low Pass, Cutoff = 40%, Resonance = 20%</div>
+        <div class="step-block"><span class="step-num">5</span> Effects → Distortion: Soft Clip, Drive = 30%</div>
+        <div class="step-block"><span class="step-num">6</span> اعزف النوتات في الأوكتاف 1-2 فقط (A1, D2, G2, C2)</div>
+        <div class="step-block"><span class="step-num">7</span> في الميكس: EQ احذف كل ما فوق 300Hz من الـ Bass لتجنب التضارب</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m4l6">
+    <div class="lesson-num">الدرس السادس</div>
+    <div class="lesson-title">الأجواء والـ Atmospheres</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الـ Atmospheres هي أصوات طويلة وغير لحنية تملأ الفضاء وتخلق "بيئة صوتية". في Dance Pop المؤثر، هي ما يجعلك تشعر بأنك داخل الأغنية.</p>
+        <h4>أنواع الـ Atmospheres:</h4>
+        <ul>
+          <li><strong>Noise Layers</strong> — ضجيج أبيض أو وردي مُشكّل بالـ Filter</li>
+          <li><strong>Reversed Reverb</strong> — صوت عادي معكوس وفيه Reverb كبير</li>
+          <li><strong>Subtle Drones</strong> — صوت واحد طويل جداً يحمل نوتة من الكورد</li>
+          <li><strong>Field Recordings</strong> — أصوات طبيعية: مطر، ريح، مدينة</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-card card-steps">
+      <div class="card-label">🎛 صنع Atmosphere بـ Vital</div>
+      <div class="card-content">
+        <div class="step-block"><span class="step-num">1</span> في Vital: OSC 1 → Noise Generator</div>
+        <div class="step-block"><span class="step-num">2</span> Filter: Low Pass, Cutoff = 30% (يبقي الترددات المنخفضة فقط)</div>
+        <div class="step-block"><span class="step-num">3</span> Envelope: Attack = 2000ms, Release = 3000ms</div>
+        <div class="step-block"><span class="step-num">4</span> Effects → Reverb: 100% Wet, Room Size = 95</div>
+        <div class="step-block"><span class="step-num">5</span> اضغط نوتة واحدة طويلة في أدنى أوكتاف</div>
+        <div class="step-block"><span class="step-num">6</span> اخفض مستواه في الميكس إلى -18dB (خلفية فقط)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ MODULE 5 ═══════════════════ -->
+<div class="module-block" id="module5">
+  <div class="module-header">
+    <div class="module-num">الوحدة الخامسة</div>
+    <div class="module-title">الطبول — نبض الأغنية</div>
+    <div class="module-desc">الطبول هي ما تجعل الناس يرقصون. طبول Dance Pop لها قواعد صارمة يجب أن تتقنها.</div>
+  </div>
+
+  <div class="lesson-block" id="m5l1">
+    <div class="lesson-num">الدرس الأول</div>
+    <div class="lesson-title">اختيار الكيك وبرمجته</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الكيك في Dance Pop هو الأكثر أهمية. له معاييران:</p>
+        <ul>
+          <li><strong>Punch (اللكمة)</strong> — الصوت الصاعد السريع في الأول (Transient)</li>
+          <li><strong>Body (الجسم)</strong> — الصوت العميق الذي تشعر به في صدرك (Sub Bass)</li>
+        </ul>
+        <h4>أنواع الكيك في Dance Pop:</h4>
+        <ul>
+          <li><strong>4-on-the-floor</strong>: كيك على كل نبضة (1,2,3,4). النمط الكلاسيكي لـ House.</li>
+          <li><strong>Syncopated Kick</strong>: كيك مع بعض النبضات المتأخرة. يعطي جروف أكثر.</li>
+        </ul>
+        <p><strong>نمط Ian Asher:</strong> 4-on-the-floor مع بعض الـ Ghost Kicks في النصف الثاني من البار.</p>
+      </div>
+    </div>
+
+    <div class="section-card card-steps">
+      <div class="card-label">🎛 برمجة الكيك</div>
+      <div class="card-content">
+        <div class="step-block"><span class="step-num">1</span> افتح Channel Rack → Fruity Sampler → اسحب Kick Sample</div>
+        <div class="step-block"><span class="step-num">2</span> في Step Sequencer: فعّل الخطوات 1, 5, 9, 13 (4-on-the-floor)</div>
+        <div class="step-block"><span class="step-num">3</span> انقر بزر الأيمن على الخطوة 15 لإضافة Ghost Kick بـ Velocity 60%</div>
+        <div class="step-block"><span class="step-num">4</span> في Mixer: أضف Fruity Parametric EQ 2</div>
+        <div class="step-block"><span class="step-num">5</span> EQ: رفع في 60-80Hz للـ Body، رفع في 3-5kHz للـ Punch</div>
+        <div class="step-block"><span class="step-num">6</span> EQ: خفض ما بين 250-400Hz (يقلل الطين)</div>
+      </div>
+    </div>
+
+    <div class="section-card card-tips">
+      <div class="card-label">✨ نصائح المحترفين</div>
+      <div class="card-content">
+        <ul>
+          <li>اختر كيك في نفس مفتاح الأغنية أو قريب منه. الكيك له نوتة، وإن تعارضت مع الـ 808 ستحصل على توتر.</li>
+          <li>في Fruity Sampler، جرب Pitch Knob لضبط نوتة الكيك.</li>
+          <li>Layer الكيك: كيك Sub (يعطي الـ Body) + كيك Click (يعطي الـ Punch) = كيك مثالي.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m5l2">
+    <div class="lesson-num">الدرس الثاني</div>
+    <div class="lesson-title">الـ Snare والـ Clap — النبضات الثانية والرابعة</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>في Dance Pop، الـ Snare/Clap يقع على النبضتين 2 و4. هو ما يجعلك تصفق تلقائياً.</p>
+        <h4>Layering الـ Snare:</h4>
+        <ul>
+          <li>Layer 1: Snare الأصلي — الصوت الرئيسي (الهرش)</li>
+          <li>Layer 2: Clap — يضيف حضوراً في منتصف التردد</li>
+          <li>Layer 3: Noise Tail — ذيل ضجيج قصير لملء الفضاء</li>
+        </ul>
+        <p>المنتجون يضعون كل طبقة في Channel Rack منفصل ثم يضبطون Pitch وVolume كل واحد حتى يصبحوا كصوت واحد متماسك.</p>
+      </div>
+    </div>
+
+    <div class="section-card card-steps">
+      <div class="card-label">🎛 برمجة الـ Snare</div>
+      <div class="card-content">
+        <div class="step-block"><span class="step-num">1</span> أضف Channel جديد للـ Snare Layer 1</div>
+        <div class="step-block"><span class="step-num">2</span> فعّل الخطوات 5, 13 (النبضتان 2 و4)</div>
+        <div class="step-block"><span class="step-num">3</span> أضف Channel للـ Clap، فعّل نفس الخطوات</div>
+        <div class="step-block"><span class="step-num">4</span> في Mixer، ضع كلاهما في Group (أرسلهما لنفس الـ Bus Channel)</div>
+        <div class="step-block"><span class="step-num">5</span> على الـ Bus: أضف Compressor بـ Fast Attack, Medium Release</div>
+        <div class="step-block"><span class="step-num">6</span> أضف Reverb صغير: Room = 30%, Wet = 15%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m5l3">
+    <div class="lesson-num">الدرس الثالث</div>
+    <div class="lesson-title">الـ Hi-Hat — قلب الجروف</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الـ Hi-Hat يعطي الأغنية شعور الحركة والطاقة. أنواعه في Dance Pop:</p>
+        <ul>
+          <li><strong>Closed Hi-Hat</strong>: تيك تيك سريع. يملأ المساحة بين الكيك والسنير.</li>
+          <li><strong>Open Hi-Hat</strong>: صوت أطول، يضع عادة قبل الكيك مباشرة (كـ "تجهيز").</li>
+          <li><strong>Ride Cymbal</strong>: هايهات بنغمة أعلى. يستخدم في الـ Chorus أو الـ Drop.</li>
+        </ul>
+        <h4>نمط Hi-Hat الاحترافي (8th notes):</h4>
+        <p>نبضات في كل نصف بار: 1&2&3&4& — 8 نبضات بالتساوي. هذا الأساس.</p>
+        <p><strong>لجروف أفضل:</strong> خفّض الـ Velocity على النبضات الزوجية (2,4,6,8) إلى 60-70%. يجعلها تشعر كـ عازف حقيقي.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m5l4">
+    <div class="lesson-num">الدرس الرابع</div>
+    <div class="lesson-title">الجروف والـ Swing</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الـ Swing يعني أنك تؤخر النبضات الزوجية بنسبة صغيرة. بدلاً من 50%/50%، تصبح 55%/45%. هذا التأخير الصغير يصنع "تأرجح" يشعر بأنه إنساني.</p>
+        <p><strong>في FL Studio:</strong></p>
+        <ul>
+          <li>في Channel Rack، انقر على زر "SWING" في الأعلى.</li>
+          <li>ابدأ بقيمة 10-20% فقط.</li>
+          <li>طبّق الـ Swing على الـ Hi-Hat وليس الكيك.</li>
+        </ul>
+        <h4>Humanization (الإنسانية):</h4>
+        <p>في الحياة الواقعية، لا يوجد عازف يعزف بدقة مثالية. لمحاكاة ذلك:</p>
+        <ul>
+          <li>تفاوت الـ Velocity: بين 80-100 للنبضات القوية، 50-70 للضعيفة.</li>
+          <li>تفاوت التوقيت: تقديم أو تأخير 1-5ms لبعض النوتات.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m5l5">
+    <div class="lesson-num">الدرس الخامس</div>
+    <div class="lesson-title">الـ Velocity والإنسانية</div>
+
+    <div class="section-card card-steps">
+      <div class="card-label">🎛 ضبط الـ Velocity في FL Studio</div>
+      <div class="card-content">
+        <div class="step-block"><span class="step-num">1</span> في Piano Roll، اختر كل النوتات (Ctrl+A)</div>
+        <div class="step-block"><span class="step-num">2</span> في الأسفل ستجد أشرطة الـ Velocity</div>
+        <div class="step-block"><span class="step-num">3</span> انقر على أي شريط واضغط Ctrl+A ثم Alt+U لعمل Random Humanize</div>
+        <div class="step-block"><span class="step-num">4</span> أو افتح: Tools → Randomize → ضبط Velocity Range = 10-20%</div>
+        <div class="step-block"><span class="step-num">5</span> استمع للفرق — الآن تبدو حية</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ MODULE 6 ═══════════════════ -->
+<div class="module-block" id="module6">
+  <div class="module-header">
+    <div class="module-num">الوحدة السادسة</div>
+    <div class="module-title">الباس والـ 808</div>
+    <div class="module-desc">الباس هو ما تشعره بالصدر وليس فقط بالأذن. هنا تتعلم كيف تصنع باساً يملأ الأغنية.</div>
+  </div>
+
+  <div class="lesson-block" id="m6l1">
+    <div class="lesson-num">الدرس الأول</div>
+    <div class="lesson-title">إعداد الـ 808</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الـ 808 هو نوع من الـ Sub Bass، مرن وله نبرة واضحة. أصله من آلة إيقاع Roland TR-808. في Dance Pop يستخدم كـ Bass رئيسي أو كـ Kick Tail.</p>
+        <ul>
+          <li><strong>Tone</strong> — الـ 808 له نوتة يمكن ضبطها. هذا يجعله باساً لحنياً.</li>
+          <li><strong>Sustain</strong> — يمكن تمديده لتبقى النوتة أثناء الأغنية.</li>
+          <li><strong>Glide (Portamento)</strong> — الانزلاق بين النوتات. يميز الـ 808 عن كل باس آخر.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-card card-steps">
+      <div class="card-label">🎛 إعداد الـ 808 في FL Studio</div>
+      <div class="card-content">
+        <div class="step-block"><span class="step-num">1</span> أضف Vital إلى Channel Rack كـ 808 Channel</div>
+        <div class="step-block"><span class="step-num">2</span> OSC 1: Sine Wave, Tune = -2 Octaves</div>
+        <div class="step-block"><span class="step-num">3</span> Envelope: Attack = 0ms, Decay = 500ms, Sustain = 70%, Release = 400ms</div>
+        <div class="step-block"><span class="step-num">4</span> Glide: فعّل "Portamento"، اضبط على 100ms</div>
+        <div class="step-block"><span class="step-num">5</span> Effects → Distortion: Soft Clip, Drive = 25%</div>
+        <div class="step-block"><span class="step-num">6</span> في Piano Roll: ارسم النوتات في الأوكتاف 1-2 تبعاً للـ Chord Progression</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m6l2">
+    <div class="lesson-num">الدرس الثاني</div>
+    <div class="lesson-title">الـ Glides — الانزلاق الموسيقي</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الـ Glide (أو Portamento) هو الانتقال التدريجي من نوتة لأخرى بدلاً من القفز المباشر. يعطي الـ 808 حرفيته الخاصة.</p>
+        <p><strong>في Piano Roll، لتفعيل Glide على نوتة:</strong></p>
+        <ul>
+          <li>انقر بزر الأيمن على النوتة → Properties → Slide = On</li>
+          <li>أو استخدم النوتات المتداخلة: اجعل نوتتين تتداخلان قليلاً → Glide تلقائي</li>
+        </ul>
+        <p><strong>سرعة الـ Glide:</strong> 50-200ms للانتقالات السريعة، 500ms+ للانتقالات الدرامية.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m6l3">
+    <div class="lesson-num">الدرس الثالث</div>
+    <div class="lesson-title">التشبع والتشويه — لجعل الباس يقطع</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الـ Sub Bass (أقل من 80Hz) لا يُسمع على سماعات صغيرة. لحل هذه المشكلة، نضيف تشبع (Saturation) يولّد Harmonics في منتصف التردد — هذه تُسمع على كل سماعة.</p>
+        <ul>
+          <li><strong>Fruity Blood Overdrive</strong>: يضيف Harmonics مشبعة. درايف 20-40%.</li>
+          <li><strong>Fruity Soft Clipper</strong>: يضيف دفئاً دون تشويه حاد.</li>
+          <li><strong>Distortion vs Saturation</strong>: Distortion أقوى وأكثر تشويهاً. Saturation أناعم وأكثر "دفئاً".</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m6l4">
+    <div class="lesson-num">الدرس الرابع</div>
+    <div class="lesson-title">EQ والـ Sidechain — الكيك والباس لا يتشاجران</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الكيك والباس يتنافسان على نفس التردد (60-120Hz). إذا اجتمعا بنفس المستوى، ستحصل على "طين". الحل: <strong>Sidechain Compression</strong>.</p>
+        <p>Sidechain يعني: عندما يضرب الكيك، الباس ينخفض تلقائياً لثوانٍ قصيرة. هذا يجعل كلاهما يُسمع بوضوح.</p>
+      </div>
+    </div>
+
+    <div class="section-card card-steps">
+      <div class="card-label">🎛 إعداد Sidechain في FL Studio</div>
+      <div class="card-content">
+        <div class="step-block"><span class="step-num">1</span> في Mixer، افتح الـ Kick Channel</div>
+        <div class="step-block"><span class="step-num">2</span> في قسم الـ Sends، أرسل إشارة من الكيك إلى Send 1</div>
+        <div class="step-block"><span class="step-num">3</span> افتح الـ Bass Channel → أضف Fruity Peak Controller</div>
+        <div class="step-block"><span class="step-num">4</span> في Peak Controller، Source = "Sidechain from Send 1"</div>
+        <div class="step-block"><span class="step-num">5</span> انقر بزر الأيمن على Volume Fader للـ Bass → Link to Controller</div>
+        <div class="step-block"><span class="step-num">6</span> اضبط الـ Attack = 1ms, Release = 100ms</div>
+        <div class="step-block"><span class="step-num">7</span> استمع — الباس ينخفض مع كل كيك</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ MODULE 7 ═══════════════════ -->
+<div class="module-block" id="module7">
+  <div class="module-header">
+    <div class="module-num">الوحدة السابعة</div>
+    <div class="module-title">الأجواء والتأثيرات الانتقالية</div>
+    <div class="module-desc">الفرق بين أغنية عادية وأغنية سينمائية هو هذه الأجواء. هنا تتعلم كيف تخلق عالماً صوتياً.</div>
+  </div>
+
+  <div class="lesson-block" id="m7l1">
+    <div class="lesson-num">الدرس الأول</div>
+    <div class="lesson-title">التكسترز والضجيج</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الـ Texture هو طبقة صوتية لا تُلاحظها بشكل مباشر، لكنك تشعر بغيابها. أنواعها:</p>
+        <ul>
+          <li><strong>White Noise</strong>: ضجيج كامل. يملأ كل الترددات. يستخدم كـ Riser.</li>
+          <li><strong>Pink Noise</strong>: أناعم من الأبيض. أكثر طبيعية.</li>
+          <li><strong>Vinyl Crackle</strong>: صوت تشويش الفينيل. يضيف دفئاً ونوستالجيا.</li>
+          <li><strong>Room Tone</strong>: الضجيج الطبيعي لغرفة أو مكان.</li>
+        </ul>
+        <p>هذه التكسترز توضع في الخلفية بمستوى -20 إلى -30dB. لا تسمعها مباشرة لكنها تملأ الصمت.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m7l2">
+    <div class="lesson-num">الدرس الثاني</div>
+    <div class="lesson-title">التأثيرات المعكوسة</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الصوت المعكوس هو صوت عادي يُعزف من النهاية للبداية. يصنع تأثيراً سحرياً يُحضّر الأذن لما سيأتي.</p>
+        <h4>الاستخدامات الشائعة:</h4>
+        <ul>
+          <li><strong>Reverse Reverb</strong>: تأخذ Reverb صوت ما وتعكسه. يبدو كأن الصوت "يُسحب" قبل أن يُعزف.</li>
+          <li><strong>Reverse Crash/Cymbal</strong>: قبل البيت مباشرة لخلق Anticipation.</li>
+          <li><strong>Reverse Vocal</strong>: جزء من صوت بشري معكوس. يخلق جواً غامضاً.</li>
+        </ul>
+        <p><strong>في FL Studio:</strong> انقر بزر الأيمن على Sample → Properties → Reverse ✓</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m7l3">
+    <div class="lesson-num">الدرس الثالث</div>
+    <div class="lesson-title">Risers والانتقالات الاحترافية</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الانتقالات هي اللحظات بين أقسام الأغنية. تصنعها أو تكسرها. أنواعها:</p>
+        <ul>
+          <li><strong>Riser</strong>: صوت يصعد تدريجياً لمدة 4-8 بارات ثم يصل لذروته مع الـ Drop. يصنع Anticipation لا يُقاوم.</li>
+          <li><strong>Impact/Hit</strong>: صوت قوي لحظي يحدث في بداية الـ Drop. يؤكد أن الدروب وصل.</li>
+          <li><strong>Downlifter</strong>: عكس الـ Riser. يصعد الصوت ثم ينزل. يستخدم بعد الدروب للدخول في الـ Breakdown.</li>
+          <li><strong>Sweep</strong>: فيلتر يفتح أو يغلق على صوت ما. ينتج صوت "واو" قبل الدروب.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-card card-steps">
+      <div class="card-label">🎛 صنع Riser في Vital</div>
+      <div class="card-content">
+        <div class="step-block"><span class="step-num">1</span> في Vital: OSC 1 = Saw Wave, Unison = 4, Detune = 0.5</div>
+        <div class="step-block"><span class="step-num">2</span> Filter: Low Pass, Cutoff ابدأ من 20%</div>
+        <div class="step-block"><span class="step-num">3</span> في Piano Roll: ارسم نوتة طولها 8 بارات</div>
+        <div class="step-block"><span class="step-num">4</span> أضف Automation على Filter Cutoff: يصعد من 20% إلى 100% خلال 8 بارات</div>
+        <div class="step-block"><span class="step-num">5</span> أضف Automation على Pitch: يصعد +2 semitones خلال الـ 8 بارات</div>
+        <div class="step-block"><span class="step-num">6</span> أضف Automation على Volume: يصعد من 0% إلى 100%</div>
+        <div class="step-block"><span class="step-num">7</span> في Mixer: أضف Reverb الكبير + Distortion خفيف</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ MODULE 8 ═══════════════════ -->
+<div class="module-block" id="module8">
+  <div class="module-header">
+    <div class="module-num">الوحدة الثامنة</div>
+    <div class="module-title">الترتيب الاحترافي للأغنية</div>
+    <div class="module-desc">الترتيب هو قصة الأغنية. هنا تتعلم كيف ترتب عناصرك لتخلق رحلة عاطفية كاملة.</div>
+  </div>
+
+  <div class="lesson-block" id="m8l1">
+    <div class="lesson-num">الدرس الأول</div>
+    <div class="lesson-title">هيكل أغنية Dance Pop الاحترافية</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الهيكل القياسي لأغنية مثل Desire أو Black Out Days:</p>
+        <table class="shortcut-table">
+          <tr><th>القسم</th><th>المدة (بارات)</th><th>ما يحدث</th><th>الطاقة</th></tr>
+          <tr><td>Intro</td><td>8-16</td><td>Pad + Bell خفيف، بدون طبول أو طبول خفيفة</td><td>20%</td></tr>
+          <tr><td>Verse 1</td><td>16</td><td>طبول تدخل، لحن خافت، Pad</td><td>40%</td></tr>
+          <tr><td>Pre-Chorus (Build)</td><td>8</td><td>Riser، Crash، تصاعد الطاقة</td><td>60%</td></tr>
+          <tr><td>Chorus / Drop 1</td><td>16</td><td>كل شيء معاً، الطبول كاملة، الـ Hook</td><td>100%</td></tr>
+          <tr><td>Verse 2</td><td>16</td><td>مثل Verse 1 لكن مع إضافات صغيرة</td><td>45%</td></tr>
+          <tr><td>Pre-Chorus 2</td><td>8</td><td>مثل الأول لكن أكثر كثافة</td><td>70%</td></tr>
+          <tr><td>Chorus / Drop 2</td><td>16-32</td><td>مثل Drop 1 لكن أكثر طاقة وعناصر</td><td>100%+</td></tr>
+          <tr><td>Breakdown</td><td>8-16</td><td>فقط Pad والصوت، الطبول تختفي</td><td>20%</td></tr>
+          <tr><td>Final Drop</td><td>16</td><td>أقوى Drop، كل عناصر الأغنية</td><td>110%</td></tr>
+          <tr><td>Outro</td><td>8-16</td><td>تلاشي تدريجي</td><td>10%→0%</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m8l2">
+    <div class="lesson-num">الدرس الثاني</div>
+    <div class="lesson-title">الـ Intro والـ Build Up</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <h4>الـ Intro:</h4>
+        <p>يجب أن يخطف الانتباه في أول 5 ثوانٍ. في Dance Pop، الـ Intro عادة يبدأ بـ "سؤال موسيقي" — لحن أو صوت يجعل المستمع يريد الاستمرار.</p>
+        <p>قاعدة Ian Asher: الـ Intro يحتوي على الـ Hook الرئيسي في صورة خافتة. المستمع يسمعه مبكراً ويشعر بالتشوق للسماع النسخة الكاملة في الـ Drop.</p>
+        <h4>الـ Build Up (Pre-Chorus):</h4>
+        <ul>
+          <li>أضف Riser يبدأ في البار الأول من الـ Build</li>
+          <li>قلّل عدد العناصر تدريجياً (Drop Out) — حتى يصبح فقط طبول + Bass في آخر 2 بار</li>
+          <li>ثم يكون الـ Drop انفجاراً مقارنة بالصمت</li>
+          <li>أضف Crash Cymbal في أول نبضة من الـ Drop</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m8l3">
+    <div class="lesson-num">الدرس الثالث</div>
+    <div class="lesson-title">الـ Drop والـ Breakdown</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <h4>الـ Drop:</h4>
+        <p>لحظة الانفجار. كل عناصر الأغنية تُعزف معاً بأقصى طاقة. في هذه اللحظة يجب أن:</p>
+        <ul>
+          <li>الكيك يكون في أقصى درايف ومستوى</li>
+          <li>الـ Lead Synth يكون في أعلى الميكس</li>
+          <li>الـ 808/Bass يكون مشبعاً وقوياً</li>
+          <li>الـ Pad يملأ الخلفية</li>
+          <li>Automation تفتح الفيلتر بالكامل</li>
+        </ul>
+        <h4>الـ Breakdown:</h4>
+        <p>راحة عاطفية بعد الـ Drop. الطبول تختفي، فقط الـ Pad والصوت البشري (أو Lead خافت). هذا يجعل الـ Final Drop يبدو أضخم مقارنة.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m8l4">
+    <div class="lesson-num">الدرس الرابع</div>
+    <div class="lesson-title">تدفق الطاقة والـ Automation</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>كل أغنية ناجحة لها منحنى طاقة: يصعد، يبلغ ذروة، ينزل، يصعد أقوى، يبلغ ذروة أكبر، ثم ينتهي.</p>
+        <p>طرق التحكم في الطاقة بالـ Automation:</p>
+        <ul>
+          <li><strong>Volume Automation</strong>: اخفض مستوى آلات معينة تدريجياً أثناء الـ Build ثم أطلقها مع الـ Drop</li>
+          <li><strong>Filter Automation</strong>: أغلق الـ Filter تدريجياً أثناء الـ Breakdown لتصفية الترددات العالية</li>
+          <li><strong>Reverb Automation</strong>: كبّر حجم الـ Reverb قبيل الـ Drop لخلق "انتشار" صوتي</li>
+          <li><strong>Pitch Automation</strong>: ارفع الـ Pitch تدريجياً في الـ Riser</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ MODULE 9 ═══════════════════ -->
+<div class="module-block" id="module9">
+  <div class="module-header">
+    <div class="module-num">الوحدة التاسعة</div>
+    <div class="module-title">الميكسينج الاحترافي</div>
+    <div class="module-desc">الميكسينج هو فن جعل كل العناصر تعيش معاً في تناغم. هنا تتحول أغنية "جيدة" إلى أغنية "احترافية".</div>
+  </div>
+
+  <div class="lesson-block" id="m9l1">
+    <div class="lesson-num">الدرس الأول</div>
+    <div class="lesson-title">Gain Staging — الأساس الذي يُبنى عليه كل شيء</div>
+
+    <div class="section-card card-why">
+      <div class="card-label">⚡ لماذا يهم؟</div>
+      <div class="card-content"><p>الـ Gain Staging هو ضبط مستوى كل صوت قبل إضافة أي تأثير. إذا كانت مستوياتك خاطئة من البداية، كل التأثيرات ستعمل بشكل خاطئ. المحترفون يبدأون هنا دائماً.</p></div>
+    </div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>القاعدة الذهبية: كل قناة في الـ Mixer يجب أن تكون بين -18dBFS و-12dBFS عند ذروتها. هذا يعطيك هامشاً كافياً ويتجنب الـ Clipping.</p>
+        <table class="shortcut-table">
+          <tr><th>العنصر</th><th>المستوى المثالي</th></tr>
+          <tr><td>كل قناة منفردة</td><td>-18 to -12 dBFS</td></tr>
+          <tr><td>Kick</td><td>-12 dBFS</td></tr>
+          <tr><td>Bass / 808</td><td>-14 dBFS</td></tr>
+          <tr><td>Lead Synth</td><td>-14 dBFS</td></tr>
+          <tr><td>Pads</td><td>-20 dBFS</td></tr>
+          <tr><td>Master Channel</td><td>لا يتجاوز -6 dBFS قبل الماسترينج</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m9l2">
+    <div class="lesson-num">الدرس الثاني</div>
+    <div class="lesson-title">EQ — نظّف ووزّع الترددات</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>EQ = Equalizer. يتحكم في الترددات الصوتية. الطيف الصوتي:</p>
+        <table class="shortcut-table">
+          <tr><th>المنطقة</th><th>التردد</th><th>ما تسمعه</th></tr>
+          <tr><td>Sub Bass</td><td>20-60 Hz</td><td>تشعر به في صدرك</td></tr>
+          <tr><td>Bass</td><td>60-250 Hz</td><td>دفء وقاعدة</td></tr>
+          <tr><td>Low Mids</td><td>250-500 Hz</td><td>طين ودفء</td></tr>
+          <tr><td>Mids</td><td>500-2k Hz</td><td>حضور ووضوح</td></tr>
+          <tr><td>Upper Mids</td><td>2-6k Hz</td><td>تفاصيل وحدة</td></tr>
+          <tr><td>Highs</td><td>6-12k Hz</td><td>هواء ولمعان</td></tr>
+          <tr><td>Air</td><td>12-20k Hz</td><td>هواء وسماء</td></tr>
+        </table>
+        <h4>قواعد EQ الذهبية:</h4>
+        <ul>
+          <li><strong>Cut قبل Boost</strong>: احذف الترددات السيئة أولاً، ثم ارفع الجيدة.</li>
+          <li><strong>High Pass على كل شيء</strong>: احذف الترددات تحت 20-80Hz من كل قناة غير الكيك والـ 808.</li>
+          <li><strong>كل آلة لها مكانها</strong>: لا تضع الكيك والـ 808 في نفس التردد.</li>
+          <li><strong>EQ للطرح في البديهي</strong>: الـ Boost يُسمع، الـ Cut يُشعر به.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-card card-steps">
+      <div class="card-label">🎛 وصفات EQ لكل عنصر</div>
+      <div class="card-content">
+        <h4>الكيك:</h4>
+        <div class="step-block">High Pass: 20Hz → احذف ما تحته | Boost: 60-80Hz (+2-3dB) للـ Body | Cut: 250-400Hz (-3dB) لإزالة الطين | Boost: 3-5kHz (+2dB) للـ Punch</div>
+        <h4>الـ 808/Bass:</h4>
+        <div class="step-block">High Pass: 30Hz | Boost: 80-100Hz للـ Sub | Cut: 200-400Hz | High Shelf Cut من 500Hz لأعلى: -6dB</div>
+        <h4>Lead Synth:</h4>
+        <div class="step-block">High Pass: 200Hz (اتركه للكيك والباس) | Boost: 1-3kHz للوضوح | High Shelf: +2dB فوق 10kHz للهواء</div>
+        <h4>Pads:</h4>
+        <div class="step-block">High Pass: 300Hz | Low Shelf Cut تحت 400Hz: -6dB | High Shelf Cut فوق 12kHz: -3dB</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m9l3">
+    <div class="lesson-num">الدرس الثالث</div>
+    <div class="lesson-title">Compression — السيطرة على الديناميكية</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الـ Compressor يقلص الفرق بين الأجزاء الهادئة والصاخبة. يجعل الصوت "منتظماً" ومتماسكاً.</p>
+        <table class="shortcut-table">
+          <tr><th>المعلمة</th><th>معناها</th></tr>
+          <tr><td>Threshold</td><td>مستوى الصوت الذي يبدأ الضغط عنده</td></tr>
+          <tr><td>Ratio</td><td>نسبة الضغط. 4:1 يعني: كل 4dB فوق الـ Threshold، يُسمع 1dB</td></tr>
+          <tr><td>Attack</td><td>وقت الاستجابة. سريع = يضغط الـ Transient، بطيء = يتركه</td></tr>
+          <tr><td>Release</td><td>وقت التحرر من الضغط</td></tr>
+          <tr><td>Makeup Gain</td><td>رفع الصوت بعد الضغط</td></tr>
+        </table>
+        <h4>إعدادات موصى بها:</h4>
+        <ul>
+          <li><strong>الكيك:</strong> Ratio 4:1, Attack 10ms, Release 50ms</li>
+          <li><strong>Lead Synth:</strong> Ratio 3:1, Attack 20ms, Release 150ms</li>
+          <li><strong>Master Bus:</strong> Ratio 2:1, Attack 50ms, Release 200ms (Glue Compression)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m9l4">
+    <div class="lesson-num">الدرس الرابع</div>
+    <div class="lesson-title">Stereo Imaging — الأغنية تملأ الفضاء</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الـ Stereo Image هو كيف تُوزع الأصوات في المجال الثلاثي بين اليمين واليسار.</p>
+        <h4>قاعدة التوزيع:</h4>
+        <ul>
+          <li><strong>Center (وسط)</strong>: Kick, Bass, 808, Lead Synth, صوت بشري</li>
+          <li><strong>Wide (واسع)</strong>: Pads, Hi-Hats, Atmospheres, Counter Melodies</li>
+          <li><strong>Side-Only</strong>: Reverb Returns, Delay Returns</li>
+        </ul>
+        <p><strong>في FL Studio:</strong> Fruity Stereo Enhancer في Mixer → يوسع الصوت. أو استخدم Pan Knob لكل قناة.</p>
+        <p><strong>تحذير مهم:</strong> لا توسّع الكيك أو الباس أبداً — يجب أن يكونا في الوسط دائماً. الـ Mono Check مهم جداً.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m9l5">
+    <div class="lesson-num">الدرس الخامس</div>
+    <div class="lesson-title">Reverb والـ Delay — العمق والفضاء</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p><strong>Reverb</strong>: يحاكي انعكاس الصوت في مكان ما. يعطي العمق والفضاء.</p>
+        <p><strong>Delay</strong>: يكرر الصوت بعد فترة. يملأ الصمت ويضيف إيقاعاً.</p>
+        <h4>إعداد Valhalla Supermassive (الأمثل للـ Pads):</h4>
+        <ul>
+          <li>Mode: Gemini أو Taurus للـ Pads الواسعة</li>
+          <li>Decay: 8-15 ثانية للـ Pads</li>
+          <li>Mix: 40-60% (على Send Channel يكون 100%)</li>
+          <li>Width: 100%</li>
+        </ul>
+        <h4>قاعدة استخدام Send Channel للـ Reverb:</h4>
+        <ul>
+          <li>أنشئ Send Channel في الـ Mixer خاصاً بالـ Reverb.</li>
+          <li>ضع الـ Reverb عليه بـ 100% Wet.</li>
+          <li>من كل قناة أخرى، "أرسل" جزءاً من الصوت إلى هذا الـ Send.</li>
+          <li>النتيجة: كل الآلات تتشارك نفس الفضاء → تبدو في نفس "الغرفة".</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m9l6">
+    <div class="lesson-num">الدرس السادس</div>
+    <div class="lesson-title">Saturation — الدفء الاحترافي</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الـ Saturation يضيف Harmonics للصوت، مما يجعله أدفأ وأكثر "حيوية". الفرق بين الأغاني الرقمية الباردة والأغاني ذات الدفء يكمن في الـ Saturation.</p>
+        <p><strong>في FL Studio:</strong> Fruity Blood Overdrive أو Fruity Soft Clipper.</p>
+        <ul>
+          <li><strong>على الـ Pads</strong>: Saturation خفيف جداً (Drive 10-20%) يجعلها تبدو كـ Analog.</li>
+          <li><strong>على الـ Master Bus</strong>: Saturation طفيف جداً (Drive 5%) يربط كل شيء معاً.</li>
+          <li><strong>على الـ 808</strong>: متوسط (Drive 30-40%) لتوليد Harmonics تُسمع على سماعات صغيرة.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m9l7">
+    <div class="lesson-num">الدرس السابع</div>
+    <div class="lesson-title">Parallel Processing — القوة المخفية</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الـ Parallel Processing (أو New York Compression) يعني: تجهز نسخة مُعالجة من الصوت وتمزجها مع الأصلي بدلاً من استبداله. النتيجة: تحصل على مزايا التأثير دون فقدان الطبيعية.</p>
+        <h4>أشهر تطبيق — Parallel Compression على الطبول:</h4>
+        <ol>
+          <li>أرسل الطبول إلى Bus Channel جديد (Drum Bus).</li>
+          <li>أرسل Drum Bus إلى "Parallel Drum Bus".</li>
+          <li>على Parallel Bus: Compressor قوي (Ratio 8:1، Threshold منخفض جداً، Attack سريع) → يُحطم الطبول.</li>
+          <li>امزج هذا الصوت المُحطم مع الأصلي بنسبة 30-40%.</li>
+          <li>النتيجة: طبول قوية ومتماسكة مع الحفاظ على الـ Transients الطبيعية.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ MODULE 10 ═══════════════════ -->
+<div class="module-block" id="module10">
+  <div class="module-header">
+    <div class="module-num">الوحدة العاشرة</div>
+    <div class="module-title">الماسترينج</div>
+    <div class="module-desc">الماسترينج هو اللمسة الأخيرة. تحول أغنيتك إلى ملف جاهز للـ Streaming.</div>
+  </div>
+
+  <div class="lesson-block" id="m10l1">
+    <div class="lesson-num">الدرس الأول</div>
+    <div class="lesson-title">Limiter والـ Clipping — الحد الأعلى للصوت</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الـ Limiter يمنع الصوت من تجاوز نقطة معينة. في الماسترينج، نضعه في آخر الـ Master Chain.</p>
+        <h4>الفرق بين Limiter وClipper:</h4>
+        <ul>
+          <li><strong>Limiter</strong>: يقطع الأجزاء التي تتجاوز الـ Ceiling بلطف (Transparent).</li>
+          <li><strong>Clipper</strong>: يقطعها بحدة. يضيف Harmonics وتشبعاً. يجعل الصوت أكثر قوة.</li>
+        </ul>
+        <p>المنتجون المحترفون يستخدمون الاثنين: Clipper أولاً للقوة، ثم Limiter للحماية النهائية.</p>
+        <p><strong>في FL Studio:</strong> Fruity Limiter على الـ Master Channel.</p>
+        <ul>
+          <li>Ceiling: -1.0 dBFS (يحمي من الـ True Peak)</li>
+          <li>Release: 200-500ms</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m10l2">
+    <div class="lesson-num">الدرس الثاني</div>
+    <div class="lesson-title">LUFS والبث على Spotify وYouTube</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الـ LUFS (Loudness Units Full Scale) هو المعيار العالمي لقياس الصوت. المنصات تقيّس الأغاني تلقائياً:</p>
+        <table class="shortcut-table">
+          <tr><th>المنصة</th><th>الـ Target LUFS</th></tr>
+          <tr><td>Spotify</td><td>-14 LUFS</td></tr>
+          <tr><td>Apple Music</td><td>-16 LUFS</td></tr>
+          <tr><td>YouTube</td><td>-14 LUFS</td></tr>
+          <tr><td>SoundCloud</td><td>-8 LUFS</td></tr>
+          <tr><td>TikTok</td><td>-14 LUFS</td></tr>
+        </table>
+        <p><strong>القاعدة العملية:</strong> استهدف -9 إلى -7 LUFS Integrated في الماسترينج للأغاني الراقصة. Spotify ستقلص الصوت للـ -14، لكن ستحتفظ بالجودة.</p>
+        <p><strong>كيف تقيس الـ LUFS في FL Studio:</strong> استخدم Fruity Parametric EQ 2 في Spectrum Mode أو Plugin خارجي مجاني مثل YOULEAN LOUDNESS METER.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m10l3">
+    <div class="lesson-num">الدرس الثالث</div>
+    <div class="lesson-title">إعدادات التصدير النهائي</div>
+
+    <div class="section-card card-steps">
+      <div class="card-label">🎛 إعدادات التصدير في FL Studio</div>
+      <div class="card-content">
+        <div class="step-block"><span class="step-num">1</span> File → Export → WAV</div>
+        <div class="step-block"><span class="step-num">2</span> Format: WAV 32-bit Float (للتسليم إلى Mastering Engineer)</div>
+        <div class="step-block"><span class="step-num">3</span> أو WAV 24-bit, 48kHz (للنشر النهائي)</div>
+        <div class="step-block"><span class="step-num">4</span> Sample Rate: 44100 Hz (Spotify) أو 48000 Hz (YouTube/Video)</div>
+        <div class="step-block"><span class="step-num">5</span> Enable Dithering: نعم (لـ 16-bit فقط)</div>
+        <div class="step-block"><span class="step-num">6</span> تأكد أن Master لا يتجاوز -1dBFS في Peak Meter</div>
+        <div class="step-block"><span class="step-num">7</span> للـ Streaming: MP3 320kbps مقبول. WAV أفضل.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ MODULE 11 ═══════════════════ -->
+<div class="module-block" id="module11">
+  <div class="module-header">
+    <div class="module-num">الوحدة الحادية عشرة</div>
+    <div class="module-title">الهندسة العكسية — تعلم من الأغاني الاحترافية</div>
+    <div class="module-desc">كل منتج محترف يحلل الأغاني بعناية. هنا تتعلم كيف تفكك أي أغنية وتتعلم منها بدون نسخ.</div>
+  </div>
+
+  <div class="lesson-block" id="m11l1">
+    <div class="lesson-num">الدرس الأول</div>
+    <div class="lesson-title">منهجية تحليل الأغاني الاحترافية</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>الخطوات السبع لتحليل أي أغنية:</p>
+        <ol>
+          <li><strong>الهيكل أولاً</strong>: ارسم خريطة الأغنية. كل قسم كم ثانية؟ ماذا يحدث فيه؟</li>
+          <li><strong>السلّم والكوردات</strong>: استخدم تطبيق مثل ChordU أو أذنك لتحديد الـ Progression.</li>
+          <li><strong>الطبول</strong>: استمع منفرداً. ما نمط الكيك؟ أين الـ Snare؟</li>
+          <li><strong>الألحان</strong>: غنّ اللحن الرئيسي. ما الـ Scale الذي يستخدمه؟</li>
+          <li><strong>الأصوات</strong>: حاول وصف كل صوت. Pad أم Lead أم Pluck؟</li>
+          <li><strong>الانتقالات</strong>: ما الذي يحدث بين كل قسم؟ Riser؟ Impact؟</li>
+          <li><strong>الميكس</strong>: أين كل عنصر في الفضاء؟ ما مستوى كل شيء؟</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m11l2">
+    <div class="lesson-num">الدرس الثاني</div>
+    <div class="lesson-title">تطبيق على أغنية Desire</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 تحليل Desire — Ian Asher ft. Olly Alexander</div>
+      <div class="card-content">
+        <p><strong>المعلومات الأساسية:</strong> BPM: 138، المفتاح: D Minor، الجنر: Dance Pop / Stutter House</p>
+
+        <h4>هيكل الأغنية:</h4>
+        <ul>
+          <li><strong>0:00-0:10</strong>: Intro — Pad خافت + Bell، جو يخلق توقعاً</li>
+          <li><strong>0:10-0:45</strong>: Verse 1 — طبول تدخل بشكل تدريجي، Synth هادئ</li>
+          <li><strong>0:45-1:00</strong>: Pre-Chorus — الطاقة ترتفع، Riser ظاهر</li>
+          <li><strong>1:00-1:30</strong>: Chorus/Drop — كل شيء انفجر، Hook الرئيسي</li>
+          <li><strong>1:30-2:00</strong>: Verse 2 / Breakdown — الطاقة تنزل</li>
+          <li><strong>2:00-2:38</strong>: Final Drop — أقوى نقطة في الأغنية</li>
+        </ul>
+
+        <h4>تحليل الأصوات:</h4>
+        <ul>
+          <li>Pad رئيسي: Warm Synth Pad مع Reverb كبير</li>
+          <li>Lead: Stutter/Chop Synth — يستخدم تقنية قطع الصوت</li>
+          <li>Kick: 4-on-the-floor واضح وقوي، ضرب في 60Hz</li>
+          <li>Clap: في النبضتين 2 و4 مع Reverb متوسط</li>
+          <li>Bass: Sub Bass نظيف مع Saturation خفيف</li>
+          <li>Stutter Effect: تقنية تقطيع الصوت كل 16th أو 8th note</li>
+        </ul>
+
+        <h4>ما تتعلمه:</h4>
+        <ul>
+          <li>البساطة هي المفتاح — ليس هناك عناصر كثيرة</li>
+          <li>كل عنصر له "مكانه" في الفضاء الصوتي</li>
+          <li>الـ Stutter Effect يصنع الإثارة دون تعقيد</li>
+          <li>الانتقالات واضحة وقوية — لا تحتاج لـ Riser معقد</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ MODULE 12 ═══════════════════ -->
+<div class="module-block" id="module12">
+  <div class="module-header">
+    <div class="module-num">الوحدة الثانية عشرة</div>
+    <div class="module-title">سير العمل الاحترافي</div>
+    <div class="module-desc">السرعة والتنظيم يعني إنتاج أغنيتين أسبوعياً بدلاً من واحدة شهرياً.</div>
+  </div>
+
+  <div class="lesson-block" id="m12l1">
+    <div class="lesson-num">الدرس الأول</div>
+    <div class="lesson-title">قوالب المشروع — ابدأ بضغطة واحدة</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية والتطبيق</div>
+      <div class="card-content">
+        <p>القالب الاحترافي (Template) هو مشروع FL Studio جاهز يحتوي على:</p>
+        <ul>
+          <li>Mixer جاهز مع قنوات مُسماة: Kick, Snare, Hat, Bass, Lead, Pad, Reverb Send, Delay Send, Master</li>
+          <li>EQ جاهز على كل قناة</li>
+          <li>Compressor جاهز على Drum Bus</li>
+          <li>Valhalla Supermassive جاهز على Reverb Send</li>
+          <li>Delay جاهز على Delay Send</li>
+          <li>Fruity Limiter على Master</li>
+          <li>BPM مضبوط على 128</li>
+          <li>Playlist مع Markers للـ Intro, Verse, Drop, Breakdown, Outro</li>
+        </ul>
+        <p>احفظه كـ: File → Save As → في مجلد Templates. كل مشروع جديد، افتح هذا الملف أولاً.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m12l2">
+    <div class="lesson-num">الدرس الثاني</div>
+    <div class="lesson-title">إدارة السامبل والأصوات</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 النظرية</div>
+      <div class="card-content">
+        <p>نظام المجلدات الاحترافي:</p>
+        <ul>
+          <li>📁 Music Production
+            <ul>
+              <li>📁 Samples → 📁 Drums → 📁 Kicks، Snares، Hats</li>
+              <li>📁 Samples → 📁 FX → Risers، Impacts، Transitions</li>
+              <li>📁 Projects → 📁 2025 → 📁 اسم_الأغنية</li>
+              <li>📁 Templates</li>
+              <li>📁 Exports → WAV, MP3</li>
+              <li>📁 References (أغاني المرجع)</li>
+            </ul>
+          </li>
+        </ul>
+        <p><strong>مواقع السامبل المجانية:</strong></p>
+        <ul>
+          <li>Splice.com (بعض الأصوات مجانية)</li>
+          <li>Looperman.com</li>
+          <li>Freesound.org</li>
+          <li>Producerhive.com</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m12l3">
+    <div class="lesson-num">الدرس الثالث</div>
+    <div class="lesson-title">السرعة والتنظيم — الشورت كتات الأساسية الكاملة</div>
+
+    <div class="section-card card-shortcuts">
+      <div class="card-label">⌨ الشورت كتات الكاملة</div>
+      <div class="card-content">
+        <table class="shortcut-table">
+          <tr><th>الإجراء</th><th>الشورت كت</th></tr>
+          <tr><td>تشغيل/إيقاف</td><td><span class="key">Space</span></td></tr>
+          <tr><td>تشغيل من البداية</td><td><span class="key">Enter</span></td></tr>
+          <tr><td>تسجيل</td><td><span class="key">R</span></td></tr>
+          <tr><td>Playlist</td><td><span class="key">F5</span></td></tr>
+          <tr><td>Channel Rack</td><td><span class="key">F6</span></td></tr>
+          <tr><td>Piano Roll</td><td><span class="key">F7</span></td></tr>
+          <tr><td>Mixer</td><td><span class="key">F9</span></td></tr>
+          <tr><td>تراجع</td><td><span class="key">Ctrl+Z</span></td></tr>
+          <tr><td>إعادة</td><td><span class="key">Ctrl+Y</span></td></tr>
+          <tr><td>حفظ</td><td><span class="key">Ctrl+S</span></td></tr>
+          <tr><td>نسخ في Piano Roll</td><td><span class="key">Ctrl+C</span></td></tr>
+          <tr><td>لصق</td><td><span class="key">Ctrl+V</span></td></tr>
+          <tr><td>تحديد الكل</td><td><span class="key">Ctrl+A</span></td></tr>
+          <tr><td>Quantize</td><td><span class="key">Ctrl+Q</span></td></tr>
+          <tr><td>رفع النوتات نصف درجة</td><td><span class="key">Shift+↑</span></td></tr>
+          <tr><td>نزول النوتات نصف درجة</td><td><span class="key">Shift+↓</span></td></tr>
+          <tr><td>رفع أوكتاف</td><td><span class="key">Ctrl+↑</span></td></tr>
+          <tr><td>نزول أوكتاف</td><td><span class="key">Ctrl+↓</span></td></tr>
+          <tr><td>نسخ Channel Rack</td><td><span class="key">Alt+Drag</span></td></tr>
+          <tr><td>Export</td><td><span class="key">Ctrl+R</span></td></tr>
+          <tr><td>فتح Browser</td><td><span class="key">Ctrl+Alt+B</span></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-card card-tips">
+      <div class="card-label">✨ نصائح سير العمل</div>
+      <div class="card-content">
+        <ul>
+          <li><strong>قاعدة 20 دقيقة</strong>: أول 20 دقيقة كل جلسة = فقط إنتاج بدون تعديل. لا تحكم على ما تصنعه.</li>
+          <li><strong>قاعدة الـ Demo</strong>: احفظ Demo بعد 2 ساعة حتى لو لم تكتمل. سترجع إليه برؤية أوضح.</li>
+          <li><strong>Reference Track</strong>: دائماً ضع أغنية Ian Asher في الـ Mixer واستمع إليها جنباً لجنب مع أغنيتك. هذا يحسن قرارات الميكس.</li>
+          <li><strong>قاعدة التوقف</strong>: بعد 3 ساعات، أغلق البرنامج وارتاح. الأذن تتعب وتبدأ في اتخاذ قرارات سيئة.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ MODULE 13 ═══════════════════ -->
+<div class="module-block" id="module13">
+  <div class="module-header">
+    <div class="module-num">الوحدة الثالثة عشرة</div>
+    <div class="module-title">التسويق والنشر الاحترافي</div>
+    <div class="module-desc">الموسيقى الجيدة تحتاج جمهوراً. هنا تتعلم كيف توصل أغنيتك لأكبر عدد من الناس.</div>
+  </div>
+
+  <div class="lesson-block" id="m13l1">
+    <div class="lesson-num">الدرس الأول</div>
+    <div class="lesson-title">Spotify وYouTube — أين تنشر</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 Spotify</div>
+      <div class="card-content">
+        <p>لنشر الموسيقى على Spotify تحتاج موزّع (Distributor). خيارات مجانية أو رخيصة:</p>
+        <ul>
+          <li><strong>DistroKid</strong>: $19.99/سنة، نشر غير محدود، أسرع خيار</li>
+          <li><strong>TuneCore</strong>: $9.99/أغنية/سنة</li>
+          <li><strong>Amuse.io</strong>: مجاني (محدود)</li>
+          <li><strong>RouteNote</strong>: مجاني مع نسبة من الأرباح</li>
+        </ul>
+        <h4>نصائح Spotify:</h4>
+        <ul>
+          <li>أرسل للـ Playlists قبل 7 أيام من الإصدار عبر Spotify for Artists</li>
+          <li>اكتب Bio واضحاً: من أنت؟ ما أسلوبك؟</li>
+          <li>أصدر بانتظام: أغنية كل 3-4 أسابيع أفضل من album كل سنة</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 YouTube</div>
+      <div class="card-content">
+        <ul>
+          <li>أنشئ قناة باسمك الفني</li>
+          <li>ارفع الأغنية كـ Video: استخدم Artwork + Visualizer بسيط (مجاني: Kapwing)</li>
+          <li>Title محسّن لـ SEO: "Ian Asher Type Beat 2025 [D Minor]"</li>
+          <li>Tags: Dance Pop, Anthem House, Electronic Music, 2025</li>
+          <li>Thumbnail احترافية: بسيطة، جذابة، تعكس الجو</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m13l2">
+    <div class="lesson-num">الدرس الثاني</div>
+    <div class="lesson-title">TikTok والبراندينج</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 TikTok — أقوى منصة للاكتشاف</div>
+      <div class="card-content">
+        <p>Ian Asher نفسه بنى جزءاً كبيراً من شهرته عبر TikTok. الأسرار:</p>
+        <ul>
+          <li><strong>أول 3 ثوانٍ</strong>: الـ Hook يجب أن يكون في البداية فوراً</li>
+          <li><strong>Behind the Scenes</strong>: محتوى "كيف صنعت هذه الأغنية" يحصل على مشاهدات أكثر من الأغنية نفسها</li>
+          <li><strong>Trending Sounds</strong>: استخدم جزءاً من أغنيتك كـ Sound للفيديوهات الأخرى</li>
+          <li><strong>Consistency</strong>: أفضل من Post كل يوم: Post 3-4 مرات أسبوعياً</li>
+        </ul>
+        <h4>البراندينج:</h4>
+        <ul>
+          <li><strong>اسم فني</strong>: قصير، سهل النطق، مميز</li>
+          <li><strong>غلاف الأغنية (Cover Art)</strong>: استخدم Canva مجاناً. اجعله بسيطاً وبصرياً قوياً</li>
+          <li><strong>Bio موحّد</strong>: نفس الوصف على كل المنصات</li>
+          <li><strong>لون وأسلوب بصري</strong>: اختر لوحة ألوان وألزم بها</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-block" id="m13l3">
+    <div class="lesson-num">الدرس الثالث</div>
+    <div class="lesson-title">التوزيع والحقوق والمونيتايزيشن</div>
+
+    <div class="section-card card-theory">
+      <div class="card-label">📚 حقوق الموسيقى</div>
+      <div class="card-content">
+        <h4>نوعان من الحقوق:</h4>
+        <ul>
+          <li><strong>Master Rights</strong>: حقوق التسجيل الصوتي. ملكك إذا صنعته بنفسك.</li>
+          <li><strong>Publishing Rights (حقوق النشر)</strong>: حقوق التأليف الموسيقي.</li>
+        </ul>
+        <h4>كيف تكسب من موسيقاك:</h4>
+        <ul>
+          <li><strong>Streaming Royalties</strong>: من Spotify وApple Music. ~0.003-0.005$ لكل Stream.</li>
+          <li><strong>YouTube ContentID</strong>: DistroKid وTuneCore يسجلون أغنيتك. كل من يستخدمها في فيديو يدفعك.</li>
+          <li><strong>Sync Licensing</strong>: بيع حق استخدام أغنيتك في فيديوهات، إعلانات، ألعاب.</li>
+          <li><strong>Selling Beats</strong>: إذا كنت تريد بيع أغنياتك كـ Beats لفنانين آخرين، استخدم BeatStars أو Airbit.</li>
+        </ul>
+        <h4>تسجيل أغنيتك لحماية حقوقك:</h4>
+        <ul>
+          <li>في تونس/الجزائر/المغرب: تسجّل في ONDA أو SACEM لحماية حقوق النشر.</li>
+          <li>تاريخ الإنشاء يثبت ملكيتك: احتفظ بالملفات الأصلية (.flp) مع التواريخ.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-card card-tips">
+      <div class="card-label">✨ نصيحة نهائية للمنتج الناجح</div>
+      <div class="card-content">
+        <p>أهم نصيحة: <strong>أكمل الأغاني.</strong> كل منتج ناجح لديه مئات الأغاني الكاملة في مجلداته. لا الكمال يصنع النجاح، بل الكمية والتكرار.</p>
+        <p>Ian Asher أنتج آلاف الـ Mashups والأغاني قبل أن تنجح "God On The Weekend". كل أغنية تعلمك شيئاً جديداً.</p>
+        <p><strong>القاعدة الذهبية:</strong> أغنية مكتملة بجودة 80% أفضل بكثير من أغنية مثالية لم تنتهِ منها أبداً.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div style="border-top: 1px solid var(--border); padding: 40px 0 20px; margin-top: 40px; text-align: center;">
+  <p style="color: var(--muted); font-size: 13px;">دورة الإنتاج الموسيقي الاحترافي · Dance Pop & Anthem House · 13 وحدة · 60+ درس</p>
+  <p style="color: var(--muted); font-size: 11px; margin-top: 6px;">استخدم القائمة الجانبية للتنقل بين الوحدات والدروس</p>
+</div>
+
+</main>
+
+<script>
+function toggleMod(btn) {
+  btn.classList.toggle('open');
+  const lessons = btn.nextElementSibling;
+  lessons.classList.toggle('open');
+}
+
+function scrollTo(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.querySelectorAll('.lesson-link').forEach(l => l.classList.remove('active'));
+    event.target.classList.add('active');
+  }
+}
+
+// Update current section on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id;
+      const link = document.querySelector(`[onclick="scrollTo('${id}')"]`);
+      if (link) {
+        document.querySelectorAll('.lesson-link').forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        const text = link.textContent;
+        document.getElementById('current-section').textContent = text;
+      }
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.lesson-block').forEach(b => observer.observe(b));
+
+// Auto-open sidebar sections when scrolled to
+document.querySelectorAll('.mod-section').forEach((section, i) => {
+  const btn = section.querySelector('.mod-toggle');
+  if (i === 0) {
+    btn.classList.add('open');
+    section.querySelector('.mod-lessons').classList.add('open');
+  }
+});
+</script>
+</body>
+</html>
